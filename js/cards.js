@@ -38,16 +38,92 @@ export function slotLabel(slot) {
   return "";
 }
 
-function fillTemplate(str, ctx) {
-  return String(str).replace(/\{(nameHonor|nameBare|recipientHonor|iGa)\}/g, (_, k) => ctx[k] || "");
+export const MESSAGE_MAX = 48;
+export const WRAP_VERTICAL = 7;
+export const WRAP_HORIZONTAL = 12;
+
+export function charLen(str) {
+  return Array.from(String(str || "")).length;
 }
 
-/** 빈 줄, 마침표만 남은 줄, 이름 없이 남은 '올림/드림'을 걷어냅니다. */
+/** 줄바꿈을 빼고 센 글자 수(제한에 씁니다). */
+export function messageChars(str) {
+  return Array.from(String(str || "").replace(/\r/g, "")).filter((ch) => ch !== "\n").length;
+}
+
+export function defaultMessage(card) {
+  const raw = String(card?.message || "").replace(/\r\n/g, "\n").trim();
+  if (raw) return raw;
+  const p = card?.phrase?.plain;
+  if (p) return [...(p.title || []), ...(p.sub || [])].join("\n");
+  return "좋은 하루 되세요";
+}
+
+function wrapSegment(line, max) {
+  const parts = [];
+  const tokens = String(line).split(/( +)/);
+  let row = "";
+  const push = () => {
+    const t = row.replace(/\s+$/g, "").replace(/^\s+/g, "");
+    if (t) parts.push(t);
+    row = "";
+  };
+  for (const tok of tokens) {
+    if (!tok) continue;
+    if (charLen(row + tok) <= max) {
+      row += tok;
+      continue;
+    }
+    push();
+    if (charLen(tok) <= max) {
+      row = tok.replace(/^\s+/, "");
+      continue;
+    }
+    const chars = Array.from(tok.trim());
+    for (let i = 0; i < chars.length; i += max) {
+      const chunk = chars.slice(i, i + max).join("");
+      if (i + max < chars.length) parts.push(chunk);
+      else row = chunk;
+    }
+  }
+  push();
+  return parts;
+}
+
+/** 레이아웃에 맞게 한 줄을 나눕니다. */
+export function wrapMessage(text, layout) {
+  const max = String(layout || "").startsWith("vertical") ? WRAP_VERTICAL : WRAP_HORIZONTAL;
+  const raw = String(text || "").replace(/\r\n/g, "\n").trim();
+  const lines = [];
+  for (const para of raw.split(/\n+/)) {
+    const bit = para.trim();
+    if (!bit) continue;
+    lines.push(...wrapSegment(bit, max));
+  }
+  return lines.slice(0, 5);
+}
+
+/** 사용자가 나눈 줄을 기준으로 제목·본문을 나눕니다. */
+export function parseMessage(text, layout) {
+  const isV = String(layout || "").startsWith("vertical");
+  const wrapT = isV ? WRAP_VERTICAL : WRAP_HORIZONTAL;
+  const wrapS = isV ? 9 : 14;
+  const raw = String(text || "").replace(/\r\n/g, "\n").trim();
+  const paras = raw.split(/\n+/).map((s) => s.trim()).filter(Boolean);
+  if (!paras.length) return { title: [], sub: [] };
+  if (paras.length <= 2 && paras.every((p) => charLen(p) <= 8)) {
+    return { title: paras.slice(0, 2), sub: [] };
+  }
+  const title = wrapSegment(paras[0], wrapT).slice(0, 3);
+  const sub = [];
+  for (const p of paras.slice(1)) sub.push(...wrapSegment(p, wrapS));
+  return { title, sub: sub.slice(0, 4) };
+}
+
 export function cleanLines(lines) {
   const out = [];
   for (const raw of lines || []) {
     let t = String(raw || "").replace(/\s+/g, " ").trim();
-    // 이름 없이 남은 앞쪽 쉼표·마침표만 걷고, '○○님,' 같은 끝 쉼표는 그대로 둡니다.
     t = t.replace(/^[,，、.\s]+/, "").trim();
     t = t.replace(/^[-–—]\s*/, "").replace(/\s*[-–—]$/, "").trim();
     if (/^(께|이|가)$/.test(t)) continue;
@@ -61,29 +137,37 @@ export function cleanLines(lines) {
   return out;
 }
 
-function pickPack(phrase, hasName, hasRec) {
-  const ph = phrase || {};
-  if (hasName && hasRec) return ph.to || ph.solo;
-  if (hasName) return ph.solo;
-  if (hasRec) return ph.recipient || ph.to;
-  return ph.plain || ph.solo;
-}
 
-export function applyPhrase(card, { name, recipient } = {}) {
+/**
+ * 카드 고유 멘트를 본문으로 두고, 이름이 있으면 그 앞에·뒤에만 붙입니다.
+ * 멘트 자체를 다른 인사로 바꾸지 않습니다.
+ */
+export function applyPhrase(card, { name, recipient, message } = {}) {
   const hasName = Boolean(bareName(name));
   const hasRec = Boolean(bareName(recipient));
-  const pack = pickPack(card.phrase, hasName, hasRec) || {
-    title: ["따뜻한 인사"],
-    sub: ["좋은 하루 되세요"],
-  };
-  const ctx = {
-    nameHonor: honorific(name),
-    nameBare: bareName(name),
-    recipientHonor: honorific(recipient),
-    iGa: hasName ? iGa(name) : "",
-  };
-  let title = cleanLines((pack.title || []).map((s) => fillTemplate(s, ctx)));
-  let sub = cleanLines((pack.sub || []).map((s) => fillTemplate(s, ctx)));
+  const rawMsg = String(message ?? "").trim() ? String(message) : defaultMessage(card);
+  const parts = parseMessage(rawMsg, card.layout);
+
+  const nameHead = [];
+  const signOff = [];
+  if (hasRec && hasName) {
+    nameHead.push(`${honorific(recipient)}께`);
+    signOff.push(`${bareName(name)} 올림`);
+  } else if (hasRec) {
+    nameHead.push(`${honorific(recipient)},`);
+  } else if (hasName) {
+    nameHead.push(`${honorific(name)},`);
+  }
+
+  // 이름이 제목이 되면, 고유 멘트는 본문으로 내려 가독성을 지킵니다.
+  let title, sub;
+  if (nameHead.length) {
+    title = cleanLines(nameHead);
+    sub = cleanLines([...parts.title, ...parts.sub, ...signOff]);
+  } else {
+    title = cleanLines(parts.title);
+    sub = cleanLines(parts.sub);
+  }
   if (!title.length && sub.length) {
     title = [sub[0]];
     sub = sub.slice(1);
@@ -92,31 +176,36 @@ export function applyPhrase(card, { name, recipient } = {}) {
     title = ["따뜻한 인사"];
     if (!sub.length) sub = ["좋은 하루 되세요"];
   }
+
   const accents = {};
-  if (pack.accents) {
+  const accent = card.accent;
+  if (accent) {
     const present = new Set([...title, ...sub]);
-    for (const [k, v] of Object.entries(pack.accents)) {
-      const key = cleanLines([fillTemplate(k, ctx)])[0];
-      if (key && present.has(key)) accents[key] = v;
-    }
+    if (present.has(accent)) accents[accent] = [255, 224, 148];
   }
   return { title, sub, accents };
 }
 
-/** 목록에 보여줄 기본 멘트(이름 없이). */
+/** 목록에 보여줄 그 카드의 기본 멘트. */
 export function teaserLines(card) {
-  const copy = applyPhrase(card, { name: "", recipient: "" });
-  return [...(copy.title || []), ...(copy.sub || [])];
+  // 목록은 가로 글씨라, 카드 고유 멘트를 줄 그대로(아주 긴 줄만 나눠) 보여 줍니다.
+  const raw = defaultMessage(card);
+  const lines = [];
+  for (const para of raw.split(/\n+/)) {
+    const bit = para.trim();
+    if (!bit) continue;
+    lines.push(...wrapSegment(bit, 16));
+  }
+  return lines.slice(0, 5);
 }
 
-/** compose.js가 쓰는 필드로 맞춥니다. src는 배경 경로입니다. */
 export function normalizeCard(raw) {
   return {
     ...raw,
     src: raw.bg || raw.src,
     thumb: raw.thumb || raw.bg || raw.src,
-    copy({ name, recipient }) {
-      return applyPhrase(raw, { name, recipient });
+    copy({ name, recipient, message } = {}) {
+      return applyPhrase(raw, { name, recipient, message });
     },
   };
 }

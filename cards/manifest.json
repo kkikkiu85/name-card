@@ -9,6 +9,7 @@
       "postTitle": "이름 넣어 만드는 안부 카드 (첫 공개)",
       "postUrl": "",
       "label": "새벽 산 운해",
+      "message": "새벽 산안개처럼\n고요한 아침 되세요",
       "bg": "assets/backgrounds/2026-12-03-open-morning-mist.webp",
       "thumb": "assets/thumbs/2026-12-03-open-morning-mist.webp",
       "layout": "mid-center",
@@ -70,6 +71,7 @@
       "postTitle": "이름 넣어 만드는 안부 카드 (첫 공개)",
       "postUrl": "",
       "label": "눈 내린 한옥",
+      "message": "눈 내린 한옥처럼\n포근한 밤 되세요",
       "bg": "assets/backgrounds/2026-12-03-open-night-hanok.webp",
       "thumb": "assets/thumbs/2026-12-03-open-night-hanok.webp",
       "layout": "mid-band",
@@ -86,6 +88,7 @@
         222
       ],
       "footerTone": "light",
+      "titleStroke": 2,
       "phrase": {
         "solo": {
           "title": [
@@ -123,8 +126,7 @@
             "따뜻한 밤 되세요"
           ]
         }
-      },
-      "titleStroke": 2
+      }
     },
     {
       "id": "east-sea",
@@ -133,6 +135,8 @@
       "postTitle": "이름 넣어 만드는 안부 카드 (첫 공개)",
       "postUrl": "",
       "label": "동해 새벽",
+      "message": "동해 아침 햇살처럼\n오늘도 건강하세요",
+      "accent": "오늘도 건강하세요",
       "bg": "assets/backgrounds/2026-12-03-open-east-sea.webp",
       "thumb": "assets/thumbs/2026-12-03-open-east-sea.webp",
       "layout": "lower-center",
@@ -220,6 +224,7 @@
       "postTitle": "이름 넣어 만드는 안부 카드 (첫 공개)",
       "postUrl": "",
       "label": "서리 낀 강가",
+      "message": "서리 내린 강가처럼\n맑은 하루 되세요",
       "bg": "assets/backgrounds/2026-12-03-open-winter-river.webp",
       "thumb": "assets/thumbs/2026-12-03-open-winter-river.webp",
       "layout": "bottom-left",
@@ -236,6 +241,7 @@
         255
       ],
       "footerTone": "dark",
+      "titleStroke": 2,
       "phrase": {
         "solo": {
           "title": [
@@ -272,8 +278,7 @@
             "마음 따뜻한 하루 되세요"
           ]
         }
-      },
-      "titleStroke": 2
+      }
     },
     {
       "id": "camellia",
@@ -282,6 +287,7 @@
       "postTitle": "이름 넣어 만드는 안부 카드 (첫 공개)",
       "postUrl": "",
       "label": "눈 속 동백",
+      "message": "눈 속 동백처럼\n따뜻하게 지내세요",
       "bg": "assets/backgrounds/2026-12-03-open-camellia.webp",
       "thumb": "assets/thumbs/2026-12-03-open-camellia.webp",
       "layout": "vertical-right",
@@ -298,6 +304,8 @@
         28
       ],
       "footerTone": "dark",
+      "titleStroke": 2,
+      "bodyDy": 90,
       "phrase": {
         "solo": {
           "title": [
@@ -334,9 +342,7 @@
             "따뜻하게"
           ]
         }
-      },
-      "titleStroke": 2,
-      "bodyDy": 90
+      }
     },
     {
       "id": "nandina",
@@ -345,6 +351,7 @@
       "postTitle": "이름 넣어 만드는 안부 카드 (첫 공개)",
       "postUrl": "",
       "label": "남천 열매",
+      "message": "남천 열매처럼\n마음 따뜻한 하루 되세요",
       "bg": "assets/backgrounds/2026-12-03-open-nandina.webp",
       "thumb": "assets/thumbs/2026-12-03-open-nandina.webp",
       "layout": "lower-third-left",
@@ -361,6 +368,7 @@
         255
       ],
       "footerTone": "light",
+      "titleStroke": 2,
       "phrase": {
         "solo": {
           "title": [
@@ -397,8 +405,7 @@
             "마음 따뜻한 하루 되세요"
           ]
         }
-      },
-      "titleStroke": 2
+      }
     },
     {
       "id": "persimmon",
@@ -407,6 +414,7 @@
       "postTitle": "이름 넣어 만드는 안부 카드 (첫 공개)",
       "postUrl": "",
       "label": "까치밥 감나무",
+      "message": "감나무 아래\n웃음 가득한 하루 되세요",
       "bg": "assets/backgrounds/2026-12-03-open-persimmon.webp",
       "thumb": "assets/thumbs/2026-12-03-open-persimmon.webp",
       "layout": "bottom-right",
@@ -423,6 +431,7 @@
         255
       ],
       "footerTone": "dark",
+      "titleStroke": 2,
       "phrase": {
         "solo": {
           "title": [
@@ -463,8 +472,7 @@
             "웃음 가득한 하루 되세요"
           ]
         }
-      },
-      "titleStroke": 2
+      }
     },
     {
       "id": "temple",
@@ -473,6 +481,7 @@
       "postTitle": "이름 넣어 만드는 안부 카드 (첫 공개)",
       "postUrl": "",
       "label": "눈 덮인 산사",
+      "message": "눈 덮인 산사처럼\n하루를 여세요",
       "bg": "assets/backgrounds/2026-12-03-open-temple.webp",
       "thumb": "assets/thumbs/2026-12-03-open-temple.webp",
       "layout": "vertical-left",
@@ -489,6 +498,7 @@
         60
       ],
       "footerTone": "dark",
+      "bodyDy": 90,
       "phrase": {
         "solo": {
           "title": [
@@ -525,8 +535,7 @@
             "하루를 여세요"
           ]
         }
-      },
-      "bodyDy": 90
+      }
     },
     {
       "id": "2026-12-02-20-hanok-eaves",
@@ -535,6 +544,7 @@
       "postTitle": "수요일 밤 인사말 글귀, 12월 겨울밤 풍경 6장",
       "postUrl": "https://blog.naver.com/kkikki_i/224501713198",
       "label": "눈 내린 한옥 처마",
+      "message": "고단한 하루,\n이제 쉬어요",
       "bg": "assets/backgrounds/2026-12-02-20-hanok-eaves.webp",
       "thumb": "assets/thumbs/2026-12-02-20-hanok-eaves.webp",
       "layout": "top-center",
@@ -551,6 +561,7 @@
         230
       ],
       "footerTone": "light",
+      "y": 0.075,
       "phrase": {
         "solo": {
           "title": [
@@ -596,8 +607,7 @@
             "포근한 밤 되세요"
           ]
         }
-      },
-      "y": 0.075
+      }
     },
     {
       "id": "2026-12-02-20-silver-grass",
@@ -606,6 +616,7 @@
       "postTitle": "수요일 밤 인사말 글귀, 12월 겨울밤 풍경 6장",
       "postUrl": "https://blog.naver.com/kkikki_i/224501713198",
       "label": "억새 능선 해넘이",
+      "message": "노을빛 억새처럼\n고운 저녁 되세요",
       "bg": "assets/backgrounds/2026-12-02-20-silver-grass.webp",
       "thumb": "assets/thumbs/2026-12-02-20-silver-grass.webp",
       "layout": "top-left",
@@ -622,6 +633,7 @@
         60
       ],
       "footerTone": "light",
+      "y": 0.075,
       "phrase": {
         "solo": {
           "title": [
@@ -660,8 +672,7 @@
             "포근한 저녁 되세요"
           ]
         }
-      },
-      "y": 0.075
+      }
     },
     {
       "id": "2026-12-02-20-riverside-stars",
@@ -670,6 +681,8 @@
       "postTitle": "수요일 밤 인사말 글귀, 12월 겨울밤 풍경 6장",
       "postUrl": "https://blog.naver.com/kkikki_i/224501713198",
       "label": "서리 강변 별밤",
+      "message": "별 뜬 밤\n늘 고마워요",
+      "accent": "늘 고마워요",
       "bg": "assets/backgrounds/2026-12-02-20-riverside-stars.webp",
       "thumb": "assets/thumbs/2026-12-02-20-riverside-stars.webp",
       "layout": "vertical-right",
@@ -686,6 +699,7 @@
         255
       ],
       "footerTone": "light",
+      "bodyDy": 150,
       "phrase": {
         "solo": {
           "title": [
@@ -750,8 +764,7 @@
             ]
           }
         }
-      },
-      "bodyDy": 150
+      }
     },
     {
       "id": "2026-12-02-20-village-window",
@@ -760,6 +773,8 @@
       "postTitle": "수요일 밤 인사말 글귀, 12월 겨울밤 풍경 6장",
       "postUrl": "https://blog.naver.com/kkikki_i/224501713198",
       "label": "눈 쌓인 돌담과 창",
+      "message": "창가 불빛처럼\n따뜻한 밤 되세요",
+      "accent": "따뜻한 밤 되세요",
       "bg": "assets/backgrounds/2026-12-02-20-village-window.webp",
       "thumb": "assets/thumbs/2026-12-02-20-village-window.webp",
       "layout": "stagger-right",
@@ -776,6 +791,8 @@
         255
       ],
       "footerTone": "light",
+      "stagger": 100,
+      "y": 0.1,
       "phrase": {
         "solo": {
           "title": [
@@ -842,9 +859,7 @@
             ]
           }
         }
-      },
-      "y": 0.1,
-      "stagger": 100
+      }
     },
     {
       "id": "2026-12-02-20-coastal-rocks",
@@ -853,6 +868,7 @@
       "postTitle": "수요일 밤 인사말 글귀, 12월 겨울밤 풍경 6장",
       "postUrl": "https://blog.naver.com/kkikki_i/224501713198",
       "label": "바닷가 갯바위 해질녘",
+      "message": "잔잔한 바다처럼\n마음 고운 밤 되세요",
       "bg": "assets/backgrounds/2026-12-02-20-coastal-rocks.webp",
       "thumb": "assets/thumbs/2026-12-02-20-coastal-rocks.webp",
       "layout": "mid-band",
@@ -912,6 +928,8 @@
       "postTitle": "수요일 밤 인사말 글귀, 12월 겨울밤 풍경 6장",
       "postUrl": "https://blog.naver.com/kkikki_i/224501713198",
       "label": "호숫가 달밤",
+      "message": "달빛 아래\n좋은 꿈 꾸세요",
+      "accent": "좋은 꿈 꾸세요",
       "bg": "assets/backgrounds/2026-12-02-20-lake-moon.webp",
       "thumb": "assets/thumbs/2026-12-02-20-lake-moon.webp",
       "layout": "vertical-left",
@@ -928,6 +946,7 @@
         230
       ],
       "footerTone": "light",
+      "bodyDy": 150,
       "phrase": {
         "solo": {
           "title": [
@@ -989,8 +1008,7 @@
             ]
           }
         }
-      },
-      "bodyDy": 150
+      }
     }
   ]
 }

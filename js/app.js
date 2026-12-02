@@ -10,6 +10,9 @@ import {
   slotLabel,
   applyPhrase,
   teaserLines,
+  defaultMessage,
+  messageChars,
+  MESSAGE_MAX,
 } from "./cards.js";
 import {
   composeCard,
@@ -32,6 +35,8 @@ const state = {
   canvas: null,
   featuredDate: null,
   archiveShown: 1,
+  message: "",
+  editing: false,
 };
 
 const toastEl = $("toast");
@@ -83,23 +88,53 @@ function downloadName() {
   return state.name || state.recipient || "안부";
 }
 
-function updateHint() {
-  const name = $("name-input").value.trim();
-  const rec = $("recipient-input").value.trim();
-  const el = $("name-hint");
-  if (name && rec) {
-    el.textContent = `미리 보기: ${honorific(rec)}께, ${bareName(name)} 올림`;
-  } else if (rec) {
-    el.textContent = `미리 보기: ${honorific(rec)}, 좋은 아침입니다`;
-  } else if (name) {
-    el.textContent = `미리 보기: ${honorific(name)}, 좋은 아침입니다`;
+function setEditing(on) {
+  state.editing = Boolean(on);
+  $("edit-panel").hidden = !state.editing;
+  $("edit-open-wrap").hidden = state.editing;
+  if (state.editing) {
+    $("edit-panel").scrollIntoView({ block: "nearest", behavior: "smooth" });
   } else {
-    el.textContent = "이름을 쓰지 않으면 인사 글귀만 들어갑니다. 이미 ‘님’을 붙이면 그대로 씁니다.";
+    window.scrollTo({ top: 0, behavior: "smooth" in window ? "smooth" : "auto" });
   }
 }
 
-/** 길이가 될 때만 state를 고칩니다. 둘 다 비어 있어도 됩니다. */
-function readNames() {
+function currentCard() {
+  return cardById(state.cards, state.cardId);
+}
+
+function updateMessageCount() {
+  const used = messageChars($("message-input").value);
+  const left = Math.max(0, MESSAGE_MAX - used);
+  $("message-count").textContent = `남은 글자 ${left}자입니다. ${MESSAGE_MAX}자까지 쓸 수 있습니다.`;
+  const card = currentCard();
+  const def = card ? defaultMessage(card) : "";
+  const same = $("message-input").value.replace(/\r\n/g, "\n").trim() === def;
+  $("message-reset").disabled = same;
+}
+
+function limitMessageInput() {
+  const el = $("message-input");
+  const raw = el.value.replace(/\r\n/g, "\n");
+  if (messageChars(raw) <= MESSAGE_MAX) return raw;
+  // keep newlines, drop extra visible letters
+  let out = "";
+  let n = 0;
+  for (const ch of Array.from(raw)) {
+    if (ch === "\n") {
+      out += ch;
+      continue;
+    }
+    if (n >= MESSAGE_MAX) break;
+    out += ch;
+    n += 1;
+  }
+  el.value = out;
+  return out;
+}
+
+/** 길이가 될 때만 state를 고칩니다. 이름과 멘트는 모두 비어 있어도 됩니다. */
+function readEdits() {
   const raw = $("name-input").value.trim();
   const rec = $("recipient-input").value.trim();
   const err = $("name-error");
@@ -111,10 +146,27 @@ function readNames() {
     err.textContent = "받는 분 이름은 여덟 글자 안으로 넣어 주세요.";
     return false;
   }
+  const msg = limitMessageInput();
+  if (messageChars(msg) > MESSAGE_MAX) {
+    err.textContent = `인사 글은 ${MESSAGE_MAX}자 안으로 적어 주세요.`;
+    return false;
+  }
   err.textContent = "";
   state.name = raw;
   state.recipient = rec;
+  const card = currentCard();
+  const trimmed = msg.trim();
+  state.message = trimmed || (card ? defaultMessage(card) : "");
+  updateMessageCount();
   return true;
+}
+
+function resetMessage() {
+  const card = currentCard();
+  if (!card) return;
+  $("message-input").value = defaultMessage(card);
+  readEdits();
+  drawPreview();
 }
 
 function cardButton(card) {
@@ -227,8 +279,10 @@ function openPreview(id, replace = true) {
   $("chosen-label").textContent = `고른 카드: ${card.label} (${when})`;
   $("name-input").value = state.name;
   $("recipient-input").value = state.recipient;
-  updateHint();
-  readNames();
+  state.message = defaultMessage(card);
+  $("message-input").value = state.message;
+  readEdits();
+  setEditing(false);
   setStep("preview");
   drawPreview();
 }
@@ -248,6 +302,7 @@ async function drawPreview() {
     await composeCard(card, {
       name: state.name,
       recipient: state.recipient,
+      message: state.message,
       canvas,
     });
     if (gen !== previewGen) return;
@@ -265,8 +320,7 @@ async function drawPreview() {
 }
 
 function schedulePreview() {
-  updateHint();
-  if (!readNames()) return;
+  if (!readEdits()) return;
   clearTimeout(previewTimer);
   previewTimer = setTimeout(() => drawPreview(), PREVIEW_WAIT);
 }
@@ -363,8 +417,15 @@ function ensureCardVisible(cards, featured, found) {
 async function boot() {
   $("date-chip-live").textContent = `카드에 들어가는 날짜는 오늘(${seoulDateChip()})입니다.`;
   $("preview-back").addEventListener("click", backToPick);
+  $("edit-open").addEventListener("click", () => setEditing(true));
+  $("edit-done").addEventListener("click", () => {
+    readEdits();
+    setEditing(false);
+  });
+  $("message-reset").addEventListener("click", resetMessage);
   $("name-input").addEventListener("input", schedulePreview);
   $("recipient-input").addEventListener("input", schedulePreview);
+  $("message-input").addEventListener("input", schedulePreview);
   $("save-png").addEventListener("click", onSavePng);
   $("save-mms").addEventListener("click", onSaveMms);
   $("share-btn").addEventListener("click", onShare);
@@ -379,8 +440,6 @@ async function boot() {
     setQuery({ d: "", card: state.cardId || "" });
     renderPick();
   });
-  updateHint();
-
   try {
     const { cards } = await loadManifest();
     state.cards = cards;
@@ -440,7 +499,10 @@ async function boot() {
     seoulDateChip,
     applyPhrase,
     teaserLines,
+    defaultMessage,
+    MESSAGE_MAX,
     state,
+    setEditing,
     drawPreview,
     setStep,
     openPreview,

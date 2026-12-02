@@ -508,7 +508,7 @@ function drawFooter(ctx, tone) {
  * 카드를 1080×1350 캔버스에 그립니다.
  * @returns {HTMLCanvasElement}
  */
-export async function composeCard(card, { name, recipient, chip, canvas } = {}) {
+export async function composeCard(card, { name, recipient, message, chip, canvas } = {}) {
   await loadFonts();
   const bg = await loadImage(card.src);
   const out = canvas || document.createElement("canvas");
@@ -519,7 +519,7 @@ export async function composeCard(card, { name, recipient, chip, canvas } = {}) 
   drawCover(ctx, bg);
 
   const dateChip = chip || seoulDateChip();
-  const copy = card.copy({ name: name || "", recipient: recipient || "" });
+  const copy = card.copy({ name: name || "", recipient: recipient || "", message: message || "" });
   const laid = layoutElements(card, copy, dateChip, ctx);
 
   const scrimColor = card.tone === "dark" ? [255, 252, 248] : [18, 24, 38];

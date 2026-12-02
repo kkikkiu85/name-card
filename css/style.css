@@ -29,6 +29,8 @@ body {
   line-height: 1.55;
   min-height: 100dvh;
   padding-bottom: calc(24px + var(--safe-b));
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 img, canvas { max-width: 100%; height: auto; display: block; }
 button, input { font-family: inherit; }
@@ -42,7 +44,7 @@ button, input { font-family: inherit; }
 .eyebrow {
   margin: 0 0 4px;
   font-family: var(--font-b);
-  font-size: 0.95rem;
+  font-size: 1.12rem;
   color: var(--accent);
   letter-spacing: 0.02em;
 }
@@ -55,8 +57,8 @@ header h1 {
 }
 .lead {
   margin: 0 0 20px;
-  color: var(--muted);
-  font-size: 1.02rem;
+  color: var(--ink);
+  font-size: 1.12rem;
 }
 
 .steps {
@@ -73,7 +75,7 @@ header h1 {
 .steps li {
   flex: 1;
   text-align: center;
-  font-size: 0.82rem;
+  font-size: 1.12rem;
   font-family: var(--font-b);
   color: var(--muted);
   padding: 8px 4px;
@@ -151,10 +153,10 @@ header h1 {
 .field label {
   display: block;
   font-family: var(--font-b);
-  font-size: 1.08rem;
+  font-size: 1.15rem; /* ~20.7px */
   margin-bottom: 8px;
 }
-.optional { font-family: var(--font); font-weight: 400; color: var(--muted); font-size: 0.95rem; }
+.optional { font-family: var(--font); font-weight: 400; color: var(--muted); font-size: 1.12rem; }
 .field input {
   width: 100%;
   min-height: 58px;
@@ -165,13 +167,26 @@ header h1 {
   background: #fff;
   color: var(--ink);
 }
-.field input:focus {
+.field input:focus,
+.field textarea:focus {
   outline: 3px solid rgba(122, 36, 40, 0.35);
   border-color: var(--accent);
 }
+.field textarea {
+  width: 100%;
+  min-height: 120px;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  padding: 12px 16px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  resize: vertical;
+}
 .hint, .error {
   margin: 8px 0 0;
-  font-size: 0.95rem;
+  font-size: 1.12rem;
   color: var(--muted);
 }
 .error { color: var(--accent); font-family: var(--font-b); }
@@ -193,7 +208,7 @@ header h1 {
   border-radius: 14px;
   border: 2px solid transparent;
   font-family: var(--font-b);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   cursor: pointer;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
@@ -237,15 +252,15 @@ header h1 {
 }
 .preview-note {
   margin: 0 0 8px;
-  color: var(--muted);
-  font-size: 0.95rem;
+  color: var(--ink);
+  font-size: 1.12rem;
   text-align: center;
 }
 
 .status {
   min-height: 1.4em;
   margin: 8px 0 0;
-  font-size: 1rem;
+  font-size: 1.12rem;
   color: var(--ok);
   text-align: center;
 }
@@ -315,9 +330,9 @@ body.step-preview .lead { display: none; }
 .edit-lead {
   margin: 0 0 12px;
   color: var(--ink);
-  font-size: 1.05rem;
+  font-size: 1.12rem;
 }
-.edit-panel .hint { font-size: 1rem; }
+.edit-panel .hint { font-size: 1.12rem; }
 .btn-primary:disabled { background: #c8b8b4; border-color: #b5a6a2; color: #fff; opacity: 1; }
 
 .panel { margin: 0 0 28px; }
@@ -329,7 +344,7 @@ body.step-preview .lead { display: none; }
 .panel-sub {
   margin: 0 0 12px;
   color: var(--muted);
-  font-size: 1rem;
+  font-size: 1.12rem;
 }
 .panel-links {
   margin: 0 0 12px;
@@ -351,7 +366,7 @@ body.step-preview .lead { display: none; }
 .date-group-sub {
   margin: 0 0 14px;
   color: var(--muted);
-  font-size: 1.02rem;
+  font-size: 1.12rem;
 }
 #more-past { margin: 4px 0 16px; }
 #pick-panels[hidden] { display: none !important; }

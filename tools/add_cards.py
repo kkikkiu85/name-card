@@ -116,6 +116,12 @@ def default_phrase(slot: str) -> dict:
     return json.loads(json.dumps(DEFAULT_PHRASE_20 if slot == "20" else DEFAULT_PHRASE_07))
 
 
+def default_message(slot: str) -> str:
+    if slot == "20":
+        return "평안한 밤\n따뜻한 밤 되세요"
+    return "좋은 아침입니다\n오늘도 따뜻하게 지내세요"
+
+
 def add_cards(app: Path, args: argparse.Namespace) -> list[dict]:
     man_path = app / "cards" / "manifest.json"
     data = load_manifest(man_path)
@@ -134,12 +140,16 @@ def add_cards(app: Path, args: argparse.Namespace) -> list[dict]:
         labels = list(args.labels or [])
         layouts = list(args.layouts or [])
         tones = list(args.tones or [])
+        messages = list(args.message or [])
+        if messages and len(messages) != len(args.bg):
+            die("--message 개수는 --bg 와 같아야 합니다.")
         for i, bg in enumerate(args.bg):
             specs.append({
                 "bg": bg,
                 "label": labels[i] if i < len(labels) else Path(bg).stem,
                 "layout": layouts[i] if i < len(layouts) else SLOT_DEFAULT_LAYOUTS[i % len(SLOT_DEFAULT_LAYOUTS)],
                 "tone": tones[i] if i < len(tones) else ("dark" if args.slot == "20" and i % 3 == 1 else "light"),
+                "message": (messages[i] if i < len(messages) else "").replace("\\n", "\n"),
             })
 
     added = []
@@ -178,8 +188,13 @@ def add_cards(app: Path, args: argparse.Namespace) -> list[dict]:
             "subSize": int(spec.get("subSize", 50)),
             "fill": spec.get("fill") or ([255, 255, 255] if spec.get("tone") != "dark" else [44, 40, 38]),
             "footerTone": spec.get("footerTone") or ("light" if args.slot == "20" else "dark"),
+            "message": (spec.get("message") or default_message(args.slot)).strip(),
             "phrase": spec.get("phrase") or default_phrase(args.slot),
         }
+        if spec.get("accent"):
+            card["accent"] = spec["accent"]
+        if not spec.get("message"):
+            print(f"  알림: {cid} 에 --message 가 없어 기본 멘트를 넣었습니다. 풍경에 맞는 멘트를 넣는 편이 좋습니다.")
         for opt in ("titleStroke", "bodyDy", "stagger", "y", "x", "colGap", "titleFill", "subFill", "chipFill"):
             if opt in spec:
                 card[opt] = spec[opt]
@@ -274,6 +289,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     p.add_argument("--labels", nargs="+", help="카드 이름(장소). --bg 순서와 같게")
     p.add_argument("--layouts", nargs="+", help="레이아웃 프리셋. --bg 순서와 같게")
     p.add_argument("--tones", nargs="+", help="light 또는 dark. --bg 순서와 같게")
+    p.add_argument("--message", nargs="+", help="카드마다 다른 기본 멘트. --bg 순서와 같게. 줄바꿈은 \\n")
     p.add_argument("--cards-json", help="카드 명세 JSON (bg, label, layout, tone, phrase 등)")
     p.add_argument("--app", type=Path, default=APP_ROOT, help="앱 루트(index.html이 있는 폴더)")
     p.add_argument("--push", action="store_true", help="kkikkiu85/name-card 에 커밋하고 푸시")
