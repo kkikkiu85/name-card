@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4efe6">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="이름을 넣어 안부 카드를 만들고, 저장하거나 카카오톡·문자로 보내세요. 끼끼네 사랑방.">
+  <link rel="icon" href="favicon.ico">
+  <title>안부 카드 만들기 | 끼끼네 사랑방</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    @font-face { font-family: "NanumBarunGothicR"; src: url("assets/fonts/NanumBarunGothic-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "NanumBarunGothicB"; src: url("assets/fonts/NanumBarunGothic-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  </style>
+</head>
+<body class="step-pick">
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">끼끼네 사랑방</p>
+      <h1>내 이름이 들어간 안부 카드</h1>
+      <p class="lead">카드를 고르고 이름을 넣으면, 그림이 바로 만들어집니다. 저장해서 카카오톡이나 문자로 보내 보세요.</p>
+    </header>
+
+    <nav class="steps" aria-label="만드는 순서">
+      <ol>
+        <li class="is-current">카드 고르기</li>
+        <li>이름 넣기</li>
+        <li>저장·보내기</li>
+      </ol>
+    </nav>
+
+    <p id="boot-status" class="loading">글꼴과 그림을 불러오는 중입니다…</p>
+
+    <main>
+      <section id="step-pick" aria-labelledby="pick-title">
+        <h2 id="pick-title" class="visually-hidden" style="position:absolute;left:-9999px">카드 고르기</h2>
+        <div id="card-grid" class="card-grid"></div>
+        <div class="actions actions-sticky">
+          <button type="button" class="btn btn-primary" id="pick-next" disabled>이 카드로 다음</button>
+        </div>
+      </section>
+
+      <section id="step-name" hidden aria-labelledby="name-title">
+        <h2 id="name-title" class="visually-hidden" style="position:absolute;left:-9999px">이름 넣기</h2>
+        <p id="chosen-label" class="preview-note"></p>
+        <p id="date-chip-live" class="preview-note"></p>
+        <div class="field">
+          <label for="name-input">내 이름 <span class="optional">(필수)</span></label>
+          <input id="name-input" type="text" maxlength="10" autocomplete="name" inputmode="text" enterkeyhint="next" placeholder="예: 김순자">
+        </div>
+        <div class="field">
+          <label for="recipient-input">받는 분 이름 <span class="optional">(선택)</span></label>
+          <input id="recipient-input" type="text" maxlength="10" autocomplete="off" inputmode="text" enterkeyhint="done" placeholder="예: 이수진">
+        </div>
+        <p id="name-hint" class="hint"></p>
+        <p id="name-error" class="error" role="alert"></p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="name-next">미리 보기</button>
+          <button type="button" class="btn btn-ghost" id="name-back">카드 다시 고르기</button>
+        </div>
+      </section>
+
+      <section id="step-preview" hidden aria-labelledby="preview-title">
+        <h2 id="preview-title" class="visually-hidden" style="position:absolute;left:-9999px">저장·보내기</h2>
+        <p class="preview-note">미리 보기입니다. 마음에 들면 저장하거나 바로 보내 주세요.</p>
+        <div class="preview-frame">
+          <canvas id="preview-canvas" width="1080" height="1350" aria-label="안부 카드 미리 보기"></canvas>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="save-png" disabled>저장하기</button>
+          <button type="button" class="btn btn-share" id="share-btn" disabled>보내기</button>
+          <button type="button" class="btn btn-mms" id="save-mms" disabled>문자용으로 저장</button>
+          <button type="button" class="btn btn-ghost" id="preview-back">이름 다시 쓰기</button>
+        </div>
+        <p id="preview-status" class="status" aria-live="polite"></p>
+        <p class="hint">저장하기는 선명한 그림(PNG)입니다. 카카오톡에 올리기 좋습니다. 문자용으로 저장은 1MB 안으로 줄인 사진입니다.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a href="https://blog.naver.com/kkikki_i">끼끼네 사랑방 블로그 바로가기</a>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
