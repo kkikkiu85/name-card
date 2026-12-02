@@ -16,6 +16,7 @@ import {
 } from "./cards.js";
 import {
   composeCard,
+  planCard,
   exportPng,
   exportMms,
   fileName,
@@ -523,6 +524,7 @@ async function boot() {
   window.NameCard = {
     get CARDS() { return state.cards; },
     composeCard,
+    planCard,
     exportPng,
     exportMms,
     fileName,

@@ -222,6 +222,63 @@ function fitVstep(cols, size, step, maxH) {
   return s;
 }
 
+const FOOTER_Y = CANVAS_H - 110;
+const MIN_TITLE = 64;
+const MIN_SUB = 40;
+
+/** 한 줄이 세로 칸 높이를 넘으면 다음 칸으로 이어 씁니다. 글자는 버리지 않습니다. */
+function splitForVertical(lines, size, step, maxH) {
+  const cols = [];
+  for (const line of lines || []) {
+    const chars = Array.from(String(line || ""));
+    if (!chars.length) continue;
+    let buf = "";
+    for (const ch of chars) {
+      const trial = buf + ch;
+      if (buf && vcolHeight(trial, size, step) > maxH) {
+        cols.push(buf);
+        buf = ch;
+      } else {
+        buf = trial;
+      }
+    }
+    if (buf) cols.push(buf);
+  }
+  return cols;
+}
+
+function wrapToWidth(ctx, font, text, maxW) {
+  const raw = String(text || "");
+  if (!raw) return [];
+  if (measure(ctx, raw, font) <= maxW) return [raw];
+  const lines = [];
+  let row = "";
+  for (const ch of Array.from(raw)) {
+    const trial = row + ch;
+    if (row && measure(ctx, trial, font) > maxW) {
+      lines.push(row);
+      row = ch;
+    } else {
+      row = trial;
+    }
+  }
+  if (row) lines.push(row);
+  return lines;
+}
+
+function wrapAllToWidth(ctx, family, weight, lines, size, maxW) {
+  const font = cssFont(family, weight, size);
+  const out = [];
+  for (const line of lines || []) out.push(...wrapToWidth(ctx, font, line, maxW));
+  return out;
+}
+
+function itemsBlockH(items) {
+  let h = 0;
+  for (const it of items) h += it.size * it.gap * (it.lines.length - 1) + it.size + it.after;
+  return h - (items.length ? items[items.length - 1].after : 0);
+}
+
 function drawVGlyph(ctx, ch, cx, y, font, size, step, color, stroke, shadowPass, halo) {
   ctx.save();
   ctx.font = font;
@@ -318,38 +375,63 @@ function renderVertical(cols, fontSpec, size, fill, step = 1.12, colGap = 1.25, 
   return { canvas: out, pad, width: tw, height: th };
 }
 
-function applyScrim(ctx, bbox, { band = false, alpha = 120, color = [18, 24, 38], pad = 150 } = {}) {
-  if (alpha <= 0) return;
-  const [x0, y0, x1, y1] = bbox;
+/** 글자 바로 뒤에만 부드러운 그림자를 깔아, 피사체를 큰 타원으로 가리지 않습니다. */
+function applyTextVeil(ctx, els, { tone = "light", band = false } = {}) {
+  const color = tone === "dark" ? [255, 252, 248] : [16, 20, 30];
   const off = document.createElement("canvas");
   off.width = CANVAS_W;
   off.height = CANVAS_H;
   const o = off.getContext("2d");
-  o.fillStyle = rgb(color, 1);
-  let blur;
+
   if (band) {
-    o.fillRect(-50, y0 - pad * 0.5, CANVAS_W + 100, y1 - y0 + pad);
-    blur = Math.max(40, Math.floor((y1 - y0 + pad) * 0.35));
-  } else {
-    const cx = (x0 + x1) / 2;
-    const cy = (y0 + y1) / 2;
-    const rx = (x1 - x0) / 2 + pad;
-    const ry = (y1 - y0) / 2 + pad;
-    o.beginPath();
-    o.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-    o.fill();
-    blur = Math.max(40, Math.floor(Math.min(rx, ry) * 0.45));
+    let y0 = 1e9, y1 = -1e9;
+    for (const el of els) {
+      y0 = Math.min(y0, el.y + (el.pad || 0));
+      y1 = Math.max(y1, el.y + (el.pad || 0) + el.h);
+    }
+    if (y0 > y1) return;
+    const pad = 72;
+    const g = o.createLinearGradient(0, y0 - pad, 0, y1 + pad);
+    const rgba = (a) => `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${a})`;
+    g.addColorStop(0, rgba(0));
+    g.addColorStop(0.22, rgba(0.22));
+    g.addColorStop(0.5, rgba(0.30));
+    g.addColorStop(0.78, rgba(0.22));
+    g.addColorStop(1, rgba(0));
+    o.fillStyle = g;
+    o.fillRect(0, y0 - pad, CANVAS_W, y1 - y0 + pad * 2);
+    ctx.drawImage(off, 0, 0);
+    return;
   }
-  const blurred = document.createElement("canvas");
-  blurred.width = CANVAS_W;
-  blurred.height = CANVAS_H;
-  const b = blurred.getContext("2d");
-  b.filter = `blur(${blur}px)`;
-  b.drawImage(off, 0, 0);
-  ctx.save();
-  ctx.globalAlpha = alpha / 255;
-  ctx.drawImage(blurred, 0, 0);
-  ctx.restore();
+
+  for (const el of els) {
+    if (el.name === "rule") continue;
+    o.drawImage(el.canvas, el.x, el.y);
+  }
+
+  const stamp = (blur, alpha) => {
+    const blurred = document.createElement("canvas");
+    blurred.width = CANVAS_W;
+    blurred.height = CANVAS_H;
+    const b = blurred.getContext("2d");
+    b.filter = `blur(${blur}px)`;
+    b.drawImage(off, 0, 0);
+    const tinted = document.createElement("canvas");
+    tinted.width = CANVAS_W;
+    tinted.height = CANVAS_H;
+    const t = tinted.getContext("2d");
+    t.fillStyle = `rgb(${color[0]}, ${color[1]}, ${color[2]})`;
+    t.fillRect(0, 0, CANVAS_W, CANVAS_H);
+    t.globalCompositeOperation = "destination-in";
+    t.drawImage(blurred, 0, 0);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(tinted, 0, 0);
+    ctx.restore();
+  };
+  // 넓은 부드러운 그림자 + 글자 바로 밑의 살짝 진한 베일
+  stamp(26, tone === "dark" ? 0.38 : 0.36);
+  stamp(8, tone === "dark" ? 0.20 : 0.20);
 }
 
 function fontSpec(family, weight) {
@@ -366,6 +448,7 @@ function layoutElements(card, copy, chip, probe) {
   const chipFill = card.chipFill || fill;
   const title = (copy.title || []).map((s) => String(s).trim()).filter(Boolean);
   const subs = (copy.sub || []).map((s) => String(s).trim()).filter(Boolean);
+  const signOff = (copy.signOff || []).map((s) => String(s).trim()).filter(Boolean);
   const accents = copy.accents || null;
   const tfam = card.titleFamily || "nanum";
   const twt = card.titleWeight || (tfam === "nanum" ? "EB" : "R");
@@ -377,35 +460,78 @@ function layoutElements(card, copy, chip, probe) {
   const gapCt = 24;
   const gapTs = 38;
   const els = [];
-  const add = (name, img, x, y) => els.push({ name, canvas: img.canvas, x: Math.round(x), y: Math.round(y), pad: img.pad, w: img.width, h: img.height });
+  const add = (name, img, x, y) => els.push({ name, canvas: img.canvas, x: Math.round(x), y: Math.round(y), pad: img.pad, w: img.width, h: img.height, text: img.text || null });
 
   if (lay.startsWith("vertical")) {
     const right = lay === "vertical-right";
-    const maxH = CANVAS_H * 0.62;
+    const y0 = Math.round(CANVAS_H * (card.y != null ? Number(card.y) : 0.11));
+    const bodyDy = card.bodyDy ?? ((title.length && (subs.length || signOff.length)) ? 90 : 0);
+    const titleMaxH = Math.max(160, FOOTER_Y - y0 - 12);
+    const bodyMaxH = Math.max(160, FOOTER_Y - y0 - bodyDy - 12);
+    const maxW = CANVAS_W - SIDE * 2;
+    const gap = card.colGap ?? 56;
+    const step0 = 1.12;
     let tSize = Math.min(card.titleSize || 112, tfam === "nanum" ? 120 : card.titleSize || 112);
     let sSize = card.subSize || 52;
-    const stepT = title.length ? fitVstep(title, tSize, 1.12, maxH) : 1.12;
-    const stepS = subs.length ? fitVstep(subs, sSize, 1.12, maxH) : 1.12;
-    let tImg = null, sImg = null;
-    if (title.length) tImg = renderVertical(title, fontSpec(tfam, twt), tSize, titleFill, stepT, 1.22, 7, halo, accents, tStroke);
-    if (subs.length) sImg = renderVertical(subs, fontSpec(sfam, swt), sSize, subFill, stepS, 1.28, 5, halo, accents, 0);
-    const gap = card.colGap ?? 56;
-    const y0 = Math.round(CANVAS_H * (card.y != null ? Number(card.y) : 0.11));
+
+    let tCols, sCols, gCols, stepT, stepS;
+    for (let guard = 0; guard < 80; guard++) {
+      stepT = step0;
+      stepS = step0;
+      tCols = splitForVertical(title, tSize, stepT, titleMaxH);
+      sCols = splitForVertical(subs, sSize, stepS, bodyMaxH);
+      gCols = splitForVertical(signOff, sSize, stepS, bodyMaxH);
+      const tW = tCols.length ? tCols.length * tSize * 1.22 : 0;
+      const sW = sCols.length ? sCols.length * sSize * 1.28 : 0;
+      const gW = gCols.length ? gCols.length * sSize * 1.28 : 0;
+      const nBlocks = [tCols, sCols, gCols].filter((c) => c.length).length;
+      const totalW = tW + sW + gW + Math.max(0, nBlocks - 1) * gap;
+      if (totalW <= maxW || (tSize <= MIN_TITLE && sSize <= MIN_SUB)) break;
+      if (tSize > MIN_TITLE) tSize -= 2;
+      if (sSize > MIN_SUB) sSize -= 2;
+    }
+
+    let tImg = null, sImg = null, gImg = null;
+    if (tCols.length) {
+      tImg = renderVertical(tCols, fontSpec(tfam, twt), tSize, titleFill, stepT, 1.22, 7, halo, accents, tStroke);
+      tImg.text = tCols;
+    }
+    if (sCols.length) {
+      sImg = renderVertical(sCols, fontSpec(sfam, swt), sSize, subFill, stepS, 1.28, 5, halo, accents, 0);
+      sImg.text = sCols;
+    }
+    if (gCols.length) {
+      gImg = renderVertical(gCols, fontSpec(sfam, swt), sSize, subFill, stepS, 1.28, 5, halo, accents, 0);
+      gImg.text = gCols;
+    }
+
     const tW = tImg ? tImg.width : 0;
     const sW = sImg ? sImg.width : 0;
-    const totalW = tW + (tImg && sImg ? gap : 0) + sW;
+    const gW = gImg ? gImg.width : 0;
+    const nBlocks = [tImg, sImg, gImg].filter(Boolean).length;
+    const totalW = tW + sW + gW + Math.max(0, nBlocks - 1) * gap;
     const xEdge = card.x != null
       ? Math.round(CANVAS_W * Number(card.x))
       : (right ? CANVAS_W - SIDE : SIDE + totalW);
+    // 세로 한글은 오른쪽에서 왼쪽으로 읽습니다: 받는 이 → 멘트 → 서명(맨 왼쪽).
     let cur = xEdge;
-    const bodyDy = card.bodyDy ?? (tImg && sImg ? 90 : 0);
     if (tImg) {
       add("title", tImg, cur - tW - tImg.pad, y0 - tImg.pad);
       cur -= tW + gap;
     }
-    if (sImg) add("sub", sImg, cur - sW - sImg.pad, y0 + bodyDy - sImg.pad);
+    if (sImg) {
+      add("sub", sImg, cur - sW - sImg.pad, y0 + bodyDy - sImg.pad);
+      cur -= sW + gap;
+    }
+    const titleBot = tImg ? y0 + tImg.height : y0;
+    const subBot = sImg ? y0 + bodyDy + sImg.height : y0;
+    const textBot = Math.max(titleBot, subBot);
+    if (gImg) {
+      const gy = Math.max(y0, textBot - gImg.height);
+      add("sign", gImg, cur - gW - gImg.pad, gy - gImg.pad);
+    }
     const left = xEdge - totalW;
-    const bot = y0 + Math.max(tImg ? tImg.height : 0, sImg ? sImg.height + bodyDy : 0);
+    const bot = Math.max(textBot, gImg ? Math.max(y0, textBot - gImg.height) + gImg.height : 0);
     let box = [left, y0, xEdge, bot];
     if (chip) {
       const cImg = renderLines([chip], fontSpec("barun", "B"), 42, chipFill, "left", 1.2, 4, halo);
@@ -413,25 +539,37 @@ function layoutElements(card, copy, chip, probe) {
       add("chip", cImg, cx0 - cImg.pad, y0 - cImg.height - 34 - cImg.pad);
       box = [Math.min(box[0], cx0), y0 - cImg.height - 34, Math.max(box[2], cx0 + cImg.width), box[3]];
     }
-    return { els, box, scrim: "ellipse" };
+    return { els, box, scrim: "soft", reading: [...title, ...subs, ...signOff] };
   }
 
-  let tSize = card.titleSize || 112;
-  let sSize = card.subSize || 52;
   const maxW = lay === "lower-third-left" || HORIZONTAL[lay] ? CANVAS_W * 0.8 : CANVAS_W * 0.72;
-  if (title.length) tSize = fitSize(probe, tfam, twt, title, tSize, maxW, 56);
-  if (subs.length) sSize = fitSize(probe, sfam, swt, subs, sSize, maxW, 40);
+  let tSize0 = card.titleSize || 112;
+  let sSize0 = card.subSize || 52;
 
-  const items = [];
-  if (chip) items.push({ name: "chip", lines: [chip], font: fontSpec("barun", "B"), size: 42, gap: 1.2, shadow: 4, stroke: 0, after: gapCt, fill: chipFill, offsets: null });
-  if (title.length) items.push({ name: "title", lines: title, font: fontSpec(tfam, twt), size: tSize, gap: tGap, shadow: 7, stroke: tStroke, after: subs.length ? gapTs : 0, fill: titleFill, offsets: null });
-  if (subs.length) items.push({ name: "sub", lines: subs, font: fontSpec(sfam, swt), size: sSize, gap: sGap, shadow: 5, stroke: 0, after: 0, fill: subFill, offsets: null });
+  const specs = [];
+  if (chip) specs.push({ name: "chip", rawLines: [chip], family: "barun", weight: "B", start: 42, min: 36, gap: 1.2, shadow: 4, stroke: 0, after: gapCt, fill: chipFill, offsets: null });
+  if (title.length) specs.push({ name: "title", rawLines: title, family: tfam, weight: twt, start: tSize0, min: MIN_TITLE, gap: tGap, shadow: 7, stroke: tStroke, after: (subs.length || signOff.length) ? gapTs : 0, fill: titleFill, offsets: null });
+  if (subs.length) specs.push({ name: "sub", rawLines: subs, family: sfam, weight: swt, start: sSize0, min: MIN_SUB, gap: sGap, shadow: 5, stroke: 0, after: signOff.length ? 32 : 0, fill: subFill, offsets: null });
+  if (signOff.length) specs.push({ name: "sign", rawLines: signOff, family: sfam, weight: swt, start: Math.round((sSize0 || 52) * 0.94), min: MIN_SUB, gap: sGap, shadow: 5, stroke: 0, after: 0, fill: subFill, offsets: null });
 
-  const blockH = () => {
-    let h = 0;
-    for (const it of items) h += it.size * it.gap * (it.lines.length - 1) + it.size + it.after;
-    return h - (items.length ? items[items.length - 1].after : 0);
-  };
+  const sizes = specs.map((it) => it.start);
+  let items = [];
+  for (let guard = 0; guard < 100; guard++) {
+    items = specs.map((it, i) => ({
+      ...it,
+      lines: wrapAllToWidth(probe, it.family, it.weight, it.rawLines, sizes[i], maxW),
+      size: sizes[i],
+      font: fontSpec(it.family, it.weight),
+    }));
+    const bh = itemsBlockH(items);
+    if (bh <= FOOTER_Y - 100) break;
+    let idx = -1, best = -1;
+    for (let i = 0; i < items.length; i++) {
+      if (sizes[i] > specs[i].min && sizes[i] > best) { best = sizes[i]; idx = i; }
+    }
+    if (idx < 0) break;
+    sizes[idx] -= 2;
+  }
 
   const xpos = (align, tw, pad) => {
     if (align === "left") return SIDE - pad;
@@ -444,6 +582,7 @@ function layoutElements(card, copy, chip, probe) {
     let ux0 = 1e9, uy0 = yTop, ux1 = -1e9, uy1 = yTop;
     for (const it of items) {
       const img = renderLines(it.lines, it.font, it.size, it.fill || fill, align, it.gap, it.shadow, halo, accents, it.stroke, it.offsets);
+      img.text = it.lines;
       const x = xpos(align, img.width, img.pad);
       add(it.name, img, x, cur - img.pad);
       ux0 = Math.min(ux0, x + img.pad);
@@ -454,26 +593,31 @@ function layoutElements(card, copy, chip, probe) {
     return [ux0, uy0, ux1, uy1];
   };
 
+  const reading = [...title, ...subs, ...signOff];
+
   if (HORIZONTAL[lay]) {
     const [vert, align] = HORIZONTAL[lay];
-    const bh = blockH();
+    const bh = itemsBlockH(items);
     let y = { top: 120, mid: (CANVAS_H - bh) / 2 - 40, lower: CANVAS_H * 0.6, bottom: CANVAS_H - bh - 150 }[vert];
     if (vert === "lower") y = Math.min(y, CANVAS_H - bh - 230);
     if (card.y != null) y = Math.round(CANVAS_H * Number(card.y));
+    if (y + bh > FOOTER_Y) y = Math.max(90, FOOTER_Y - bh);
     const box = putGroup(align, y);
-    return { els, box, scrim: "ellipse" };
+    return { els, box, scrim: "soft", reading };
   }
 
   if (lay === "mid-band") {
-    const bh = blockH();
-    const y = card.y != null ? Math.round(CANVAS_H * Number(card.y)) : (CANVAS_H - bh) / 2;
+    const bh = itemsBlockH(items);
+    let y = card.y != null ? Math.round(CANVAS_H * Number(card.y)) : (CANVAS_H - bh) / 2;
+    if (y + bh > FOOTER_Y) y = Math.max(90, FOOTER_Y - bh);
     const box = putGroup("center", y);
-    return { els, box, scrim: "band" };
+    return { els, box, scrim: "band", reading };
   }
 
   if (lay === "lower-third-left") {
-    const bh = blockH();
-    const y = CANVAS_H - bh - 170;
+    const bh = itemsBlockH(items);
+    let y = CANVAS_H - bh - 170;
+    if (y + bh > FOOTER_Y) y = Math.max(90, FOOTER_Y - bh);
     const box = putGroup("left", y);
     const rule = document.createElement("canvas");
     rule.width = 160;
@@ -482,22 +626,29 @@ function layoutElements(card, copy, chip, probe) {
     rctx.fillStyle = rgb(GOLD, 0.92);
     rctx.fillRect(0, 2, 160, 4);
     const ry = y - 34;
-    els.push({ name: "rule", canvas: rule, x: SIDE, y: ry, pad: 0, w: 160, h: 8 });
-    return { els, box: [box[0], Math.min(box[1], ry), box[2], box[3]], scrim: "ellipse" };
+    els.push({ name: "rule", canvas: rule, x: SIDE, y: ry, pad: 0, w: 160, h: 8, text: null });
+    return { els, box: [box[0], Math.min(box[1], ry), box[2], box[3]], scrim: "soft", reading };
   }
 
   if (lay === "stagger-left" || lay === "stagger-right") {
-    const stepX = card.stagger || 90;
-    const n = title.length;
-    let offs = [];
-    for (let i = 0; i < n; i++) offs.push(i * stepX);
-    if (lay === "stagger-right") offs = offs.slice().reverse();
     const titleItem = items.find((it) => it.name === "title");
-    if (titleItem) titleItem.offsets = offs;
-    const bh = blockH();
-    const y = card.y != null ? Math.round(CANVAS_H * Number(card.y)) : (CANVAS_H - bh) / 2 - 20;
+    if (titleItem) {
+      const n = titleItem.lines.length;
+      const probeFont = cssFont(titleItem.family, titleItem.weight, titleItem.size);
+      const tw = Math.max(0, ...titleItem.lines.map((l) => measure(probe, l, probeFont)));
+      const spanMax = Math.max(0, CANVAS_W - SIDE * 2 - tw);
+      const rawStep = card.stagger || 90;
+      const stepX = n > 1 ? Math.min(rawStep, Math.floor(spanMax / (n - 1))) : 0;
+      let offs = [];
+      for (let i = 0; i < n; i++) offs.push(i * stepX);
+      if (lay === "stagger-right") offs = offs.slice().reverse();
+      titleItem.offsets = offs;
+    }
+    const bh = itemsBlockH(items);
+    let y = card.y != null ? Math.round(CANVAS_H * Number(card.y)) : (CANVAS_H - bh) / 2 - 20;
+    if (y + bh > FOOTER_Y) y = Math.max(90, FOOTER_Y - bh);
     const box = putGroup("left", y);
-    return { els, box, scrim: "ellipse" };
+    return { els, box, scrim: "soft", reading };
   }
 
   throw new Error(`알 수 없는 레이아웃: ${lay}`);
@@ -543,7 +694,7 @@ function drawFooter(ctx, tone) {
 export async function composeCard(card, { name, recipient, message, chip, canvas } = {}) {
   const dateChip = chip || seoulDateChip();
   const copy = card.copy({ name: name || "", recipient: recipient || "", message: message || "" });
-  const drawn = [...(copy.title || []), ...(copy.sub || []), dateChip, "끼끼네 사랑방", name, recipient, message]
+  const drawn = [...(copy.title || []), ...(copy.sub || []), ...(copy.signOff || []), dateChip, "끼끼네 사랑방", name, recipient, message]
     .filter(Boolean)
     .join("");
   await ensureFontsForText(drawn);
@@ -557,21 +708,53 @@ export async function composeCard(card, { name, recipient, message, chip, canvas
   drawCover(ctx, bg);
 
   const laid = layoutElements(card, copy, dateChip, ctx);
-
-  const scrimColor = card.tone === "dark" ? [255, 252, 248] : [18, 24, 38];
-  const scrimAlpha = card.tone === "dark" ? 150 : 120;
-  applyScrim(ctx, laid.box, {
-    band: laid.scrim === "band",
-    alpha: scrimAlpha,
-    color: scrimColor,
-    pad: laid.scrim === "band" ? 130 : 150,
-  });
+  applyTextVeil(ctx, laid.els, { tone: card.tone || "light", band: laid.scrim === "band" });
 
   for (const el of laid.els) {
     ctx.drawImage(el.canvas, el.x, el.y);
   }
   drawFooter(ctx, card.footerTone || "dark");
   return out;
+}
+
+/**
+ * 레이아웃 검사: 읽는 순서, 잘림, 각 덩어리의 위치.
+ * 글자를 실제로 그리기 전에 호출해도 됩니다.
+ */
+export function planCard(card, { name, recipient, message, chip } = {}, copy = null) {
+  const dateChip = chip || seoulDateChip();
+  const used = copy || card.copy({ name: name || "", recipient: recipient || "", message: message || "" });
+  const probe = document.createElement("canvas").getContext("2d");
+  const laid = layoutElements(card, used, dateChip, probe);
+  const overflow = laid.els.some((el) => {
+    const x0 = el.x + (el.pad || 0);
+    const y0 = el.y + (el.pad || 0);
+    const x1 = x0 + el.w;
+    const y1 = y0 + el.h;
+    return x0 < -4 || y0 < -8 || x1 > CANVAS_W + 4 || y1 > FOOTER_Y + 24;
+  });
+  const texts = [];
+  for (const nameEl of ["title", "sub", "sign"]) {
+    for (const el of laid.els.filter((e) => e.name === nameEl)) {
+      if (Array.isArray(el.text)) texts.push(...el.text);
+    }
+  }
+  return {
+    reading: laid.reading || [...(used.title || []), ...(used.sub || []), ...(used.signOff || [])],
+    drawn: texts,
+    overflow,
+    box: laid.box,
+    layout: card.layout,
+    els: laid.els.map((el) => ({
+      name: el.name,
+      x: el.x,
+      y: el.y,
+      w: el.w,
+      h: el.h,
+      pad: el.pad,
+      text: el.text || null,
+    })),
+  };
 }
 
 export function exportPng(canvas) {

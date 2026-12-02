@@ -103,21 +103,14 @@ export function wrapMessage(text, layout) {
   return lines.slice(0, 5);
 }
 
-/** 사용자가 나눈 줄을 기준으로 제목·본문을 나눕니다. */
+/** 사용자가 나눈 줄을 기준으로 제목·본문을 나눕니다. 글자를 잘라 버리지 않습니다. */
 export function parseMessage(text, layout) {
-  const isV = String(layout || "").startsWith("vertical");
-  const wrapT = isV ? WRAP_VERTICAL : WRAP_HORIZONTAL;
-  const wrapS = isV ? 9 : 14;
   const raw = String(text || "").replace(/\r\n/g, "\n").trim();
   const paras = raw.split(/\n+/).map((s) => s.trim()).filter(Boolean);
   if (!paras.length) return { title: [], sub: [] };
-  if (paras.length <= 2 && paras.every((p) => charLen(p) <= 8)) {
-    return { title: paras.slice(0, 2), sub: [] };
-  }
-  const title = wrapSegment(paras[0], wrapT).slice(0, 3);
-  const sub = [];
-  for (const p of paras.slice(1)) sub.push(...wrapSegment(p, wrapS));
-  return { title, sub: sub.slice(0, 4) };
+  // 줄바꿈은 그대로 살립니다. 길어서 칸에 안 들어가는 줄은 compose가 나눕니다.
+  if (paras.length === 1) return { title: [paras[0]], sub: [] };
+  return { title: [paras[0]], sub: paras.slice(1) };
 }
 
 export function cleanLines(lines) {
@@ -159,11 +152,11 @@ export function applyPhrase(card, { name, recipient, message } = {}) {
     nameHead.push(`${honorific(name)},`);
   }
 
-  // 이름이 제목이 되면, 고유 멘트는 본문으로 내려 가독성을 지킵니다.
+  // 받는 이·보내는 이는 멘트와 따로 둡니다. 서명은 세로에서 맨 왼쪽(마지막) 칸으로 갑니다.
   let title, sub;
   if (nameHead.length) {
     title = cleanLines(nameHead);
-    sub = cleanLines([...parts.title, ...parts.sub, ...signOff]);
+    sub = cleanLines([...parts.title, ...parts.sub]);
   } else {
     title = cleanLines(parts.title);
     sub = cleanLines(parts.sub);
@@ -180,10 +173,10 @@ export function applyPhrase(card, { name, recipient, message } = {}) {
   const accents = {};
   const accent = card.accent;
   if (accent) {
-    const present = new Set([...title, ...sub]);
+    const present = new Set([...title, ...sub, ...signOff]);
     if (present.has(accent)) accents[accent] = [255, 224, 148];
   }
-  return { title, sub, accents };
+  return { title, sub, signOff: cleanLines(signOff), accents };
 }
 
 /** 목록에 보여줄 그 카드의 기본 멘트. */
