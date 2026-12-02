@@ -65,16 +65,48 @@ export function seoulDateChip(date = new Date()) {
   return `${month}월 ${day}일 ${WEEKDAYS[wd]}`;
 }
 
+function fontFacesReady() {
+  return [...document.fonts].some((f) => f.family === "NanumGothicEB" && f.status === "loaded");
+}
+
 export async function loadFonts() {
   if (fontsReady) return fontsReady;
-  fontsReady = Promise.all(
-    Object.entries(FONT_FILES).map(async ([family, url]) => {
-      const face = new FontFace(family, `url(${url})`, { display: "swap" });
-      const loaded = await face.load();
-      document.fonts.add(loaded);
-    })
-  ).then(() => document.fonts.ready);
+  fontsReady = (async () => {
+    await Promise.all(
+      Object.entries(FONT_FILES).map(async ([family, url]) => {
+        const already = [...document.fonts].find((f) => f.family === family && f.status === "loaded");
+        if (already) return;
+        const face = new FontFace(family, `url(${url})`, { display: "block" });
+        const loaded = await face.load();
+        document.fonts.add(loaded);
+      })
+    );
+    await document.fonts.ready;
+  })();
   return fontsReady;
+}
+
+/**
+ * 지금 그릴 글자(이름·고친 멘트)의 글리프까지 폰트에 올려 둡니다.
+ * 일부 브라우저(카카오 인앱 등)는 파일을 받아도, 그 글자로 load 하지 않으면
+ * 캔버스가 시스템 기본 글꼴로 떨어집니다.
+ */
+export async function ensureFontsForText(text) {
+  await loadFonts();
+  const sample = `${String(text || "")} 한글가나다김순자뼈달빅똑순이엇지간아침되세요`;
+  const families = Object.keys(FONT_FILES);
+  await Promise.all(
+    families.map((family) =>
+      document.fonts.load(`120px "${family}"`, sample).catch(() => null)
+    )
+  );
+  // 한 번 더: 실제로 쓸 크기에서도 준비됐는지 확인
+  await Promise.all(
+    families.map((family) =>
+      document.fonts.load(`52px "${family}"`, sample).catch(() => null)
+    )
+  );
+  return fontFacesReady();
 }
 
 export function loadImage(src) {
@@ -509,7 +541,13 @@ function drawFooter(ctx, tone) {
  * @returns {HTMLCanvasElement}
  */
 export async function composeCard(card, { name, recipient, message, chip, canvas } = {}) {
-  await loadFonts();
+  const dateChip = chip || seoulDateChip();
+  const copy = card.copy({ name: name || "", recipient: recipient || "", message: message || "" });
+  const drawn = [...(copy.title || []), ...(copy.sub || []), dateChip, "끼끼네 사랑방", name, recipient, message]
+    .filter(Boolean)
+    .join("");
+  await ensureFontsForText(drawn);
+
   const bg = await loadImage(card.src);
   const out = canvas || document.createElement("canvas");
   out.width = CANVAS_W;
@@ -518,8 +556,6 @@ export async function composeCard(card, { name, recipient, message, chip, canvas
   ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
   drawCover(ctx, bg);
 
-  const dateChip = chip || seoulDateChip();
-  const copy = card.copy({ name: name || "", recipient: recipient || "", message: message || "" });
   const laid = layoutElements(card, copy, dateChip, ctx);
 
   const scrimColor = card.tone === "dark" ? [255, 252, 248] : [18, 24, 38];

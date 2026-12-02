@@ -20,6 +20,7 @@ import {
   exportMms,
   fileName,
   loadFonts,
+  ensureFontsForText,
   loadImage,
   seoulDateChip,
 } from "./compose.js";
@@ -508,6 +509,8 @@ async function boot() {
     openPreview,
     renderPick,
     loadManifest,
+    ensureFontsForText,
+    loadFonts,
   };
 }
 

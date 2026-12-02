@@ -18,6 +18,16 @@
   --safe-t: env(safe-area-inset-top, 0px);
 }
 
+
+/* 카드 그림과 입력칸이 같은 글꼴 파일을 쓰게, CSS에도 올려 둡니다. */
+@font-face { font-family: "NanumBarunGothicR"; src: url("../assets/fonts/NanumBarunGothic-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "NanumBarunGothicB"; src: url("../assets/fonts/NanumBarunGothic-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "NanumGothicB"; src: url("../assets/fonts/NanumGothic-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "NanumGothicEB"; src: url("../assets/fonts/NanumGothic-ExtraBold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "GowunDodum"; src: url("../assets/fonts/GowunDodum-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "NanumBrush"; src: url("../assets/fonts/NanumBrushScript-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "EastSeaDokdo"; src: url("../assets/fonts/EastSeaDokdo-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: 18px; -webkit-text-size-adjust: 100%; scrollbar-width: none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
@@ -33,7 +43,7 @@ body {
   overflow-wrap: break-word;
 }
 img, canvas { max-width: 100%; height: auto; display: block; }
-button, input { font-family: inherit; }
+button, input, textarea, select { font-family: var(--font); }
 
 .wrap {
   max-width: 520px;
@@ -157,7 +167,10 @@ header h1 {
   margin-bottom: 8px;
 }
 .optional { font-family: var(--font); font-weight: 400; color: var(--muted); font-size: 1.12rem; }
-.field input {
+.field input,
+.field textarea {
+  font-family: var(--font);
+  font-weight: 400;
   width: 100%;
   min-height: 58px;
   font-size: 1.2rem;
@@ -173,6 +186,8 @@ header h1 {
   border-color: var(--accent);
 }
 .field textarea {
+  font-family: var(--font);
+  font-weight: 400;
   width: 100%;
   min-height: 120px;
   font-size: 1.2rem;
