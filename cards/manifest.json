@@ -1,0 +1,696 @@
+{
+  "version": 1,
+  "updated": "2026-12-03",
+  "cards": [
+    {
+      "id": "morning-mist",
+      "date": "2026-12-03",
+      "slot": "open",
+      "postTitle": "이름 넣어 만드는 안부 카드 (첫 공개)",
+      "postUrl": "",
+      "label": "새벽 산 운해",
+      "bg": "assets/backgrounds/2026-12-03-open-morning-mist.webp",
+      "thumb": "assets/thumbs/2026-12-03-open-morning-mist.webp",
+      "layout": "mid-center",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "dark",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "night-hanok",
+      "date": "2026-12-03",
+      "slot": "open",
+      "postTitle": "이름 넣어 만드는 안부 카드 (첫 공개)",
+      "postUrl": "",
+      "label": "눈 내린 한옥",
+      "bg": "assets/backgrounds/2026-12-03-open-night-hanok.webp",
+      "thumb": "assets/thumbs/2026-12-03-open-night-hanok.webp",
+      "layout": "mid-band",
+      "tone": "light",
+      "titleFamily": "brush",
+      "titleWeight": "R",
+      "titleSize": 118,
+      "subFamily": "dodum",
+      "subWeight": "R",
+      "subSize": 52,
+      "fill": [
+        255,
+        244,
+        222
+      ],
+      "footerTone": "light",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        }
+      },
+      "titleStroke": 2
+    },
+    {
+      "id": "east-sea",
+      "date": "2026-12-03",
+      "slot": "open",
+      "postTitle": "이름 넣어 만드는 안부 카드 (첫 공개)",
+      "postUrl": "",
+      "label": "동해 새벽",
+      "bg": "assets/backgrounds/2026-12-03-open-east-sea.webp",
+      "thumb": "assets/thumbs/2026-12-03-open-east-sea.webp",
+      "layout": "lower-center",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "B",
+      "titleSize": 104,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor}"
+          ],
+          "sub": [
+            "오늘도 건강하세요"
+          ],
+          "accents": {
+            "오늘도 건강하세요": [
+              255,
+              224,
+              148
+            ]
+          }
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전합니다",
+            "오늘도 건강하세요"
+          ],
+          "accents": {
+            "오늘도 건강하세요": [
+              255,
+              224,
+              148
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "winter-river",
+      "date": "2026-12-03",
+      "slot": "open",
+      "postTitle": "이름 넣어 만드는 안부 카드 (첫 공개)",
+      "postUrl": "",
+      "label": "서리 낀 강가",
+      "bg": "assets/backgrounds/2026-12-03-open-winter-river.webp",
+      "thumb": "assets/thumbs/2026-12-03-open-winter-river.webp",
+      "layout": "bottom-left",
+      "tone": "light",
+      "titleFamily": "brush",
+      "titleWeight": "R",
+      "titleSize": 112,
+      "subFamily": "barun",
+      "subWeight": "B",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "dark",
+      "phrase": {
+        "solo": {
+          "title": [
+            "포근한 하루"
+          ],
+          "sub": [
+            "{nameHonor}께 전합니다",
+            "마음 따뜻한 하루 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "포근한 하루"
+          ],
+          "sub": [
+            "{recipientHonor}께",
+            "{nameBare} 올림"
+          ]
+        }
+      },
+      "titleStroke": 2
+    },
+    {
+      "id": "camellia",
+      "date": "2026-12-03",
+      "slot": "open",
+      "postTitle": "이름 넣어 만드는 안부 카드 (첫 공개)",
+      "postUrl": "",
+      "label": "눈 속 동백",
+      "bg": "assets/backgrounds/2026-12-03-open-camellia.webp",
+      "thumb": "assets/thumbs/2026-12-03-open-camellia.webp",
+      "layout": "vertical-right",
+      "tone": "dark",
+      "titleFamily": "brush",
+      "titleWeight": "R",
+      "titleSize": 104,
+      "subFamily": "nanum",
+      "subWeight": "B",
+      "subSize": 44,
+      "fill": [
+        92,
+        22,
+        28
+      ],
+      "footerTone": "dark",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor}"
+          ],
+          "sub": [
+            "눈 속에서도",
+            "따뜻하게"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}"
+          ],
+          "sub": [
+            "{nameBare} 올림",
+            "따뜻하게"
+          ]
+        }
+      },
+      "titleStroke": 2,
+      "bodyDy": 90
+    },
+    {
+      "id": "nandina",
+      "date": "2026-12-03",
+      "slot": "open",
+      "postTitle": "이름 넣어 만드는 안부 카드 (첫 공개)",
+      "postUrl": "",
+      "label": "남천 열매",
+      "bg": "assets/backgrounds/2026-12-03-open-nandina.webp",
+      "thumb": "assets/thumbs/2026-12-03-open-nandina.webp",
+      "layout": "lower-third-left",
+      "tone": "light",
+      "titleFamily": "brush",
+      "titleWeight": "R",
+      "titleSize": 118,
+      "subFamily": "nanum",
+      "subWeight": "B",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor}"
+          ],
+          "sub": [
+            "남천 열매처럼",
+            "마음 따뜻한 하루 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전합니다",
+            "마음 따뜻한 하루 되세요"
+          ]
+        }
+      },
+      "titleStroke": 2
+    },
+    {
+      "id": "persimmon",
+      "date": "2026-12-03",
+      "slot": "open",
+      "postTitle": "이름 넣어 만드는 안부 카드 (첫 공개)",
+      "postUrl": "",
+      "label": "까치밥 감나무",
+      "bg": "assets/backgrounds/2026-12-03-open-persimmon.webp",
+      "thumb": "assets/thumbs/2026-12-03-open-persimmon.webp",
+      "layout": "bottom-right",
+      "tone": "light",
+      "titleFamily": "brush",
+      "titleWeight": "R",
+      "titleSize": 112,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 48,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "dark",
+      "phrase": {
+        "solo": {
+          "title": [
+            "따뜻한 하루"
+          ],
+          "sub": [
+            "{nameHonor}",
+            "오늘도 소중한 사람과",
+            "웃음 가득한 하루 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "따뜻한 하루"
+          ],
+          "sub": [
+            "{recipientHonor}께",
+            "{nameBare} 올림",
+            "웃음 가득한 하루 되세요"
+          ]
+        }
+      },
+      "titleStroke": 2
+    },
+    {
+      "id": "temple",
+      "date": "2026-12-03",
+      "slot": "open",
+      "postTitle": "이름 넣어 만드는 안부 카드 (첫 공개)",
+      "postUrl": "",
+      "label": "눈 덮인 산사",
+      "bg": "assets/backgrounds/2026-12-03-open-temple.webp",
+      "thumb": "assets/thumbs/2026-12-03-open-temple.webp",
+      "layout": "vertical-left",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 92,
+      "subFamily": "dodum",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        40,
+        46,
+        60
+      ],
+      "footerTone": "dark",
+      "phrase": {
+        "solo": {
+          "title": [
+            "고요한 아침"
+          ],
+          "sub": [
+            "{nameHonor}",
+            "하루를 여세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "고요한 아침"
+          ],
+          "sub": [
+            "{recipientHonor}",
+            "{nameBare} 올림"
+          ]
+        }
+      },
+      "bodyDy": 90
+    },
+    {
+      "id": "2026-12-02-20-hanok-eaves",
+      "date": "2026-12-02",
+      "slot": "20",
+      "postTitle": "수요일 밤 인사말 글귀, 12월 겨울밤 풍경 6장",
+      "postUrl": "https://blog.naver.com/kkikki_i/224501713198",
+      "label": "눈 내린 한옥 처마",
+      "bg": "assets/backgrounds/2026-12-02-20-hanok-eaves.webp",
+      "thumb": "assets/thumbs/2026-12-02-20-hanok-eaves.webp",
+      "layout": "top-center",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 108,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 52,
+      "fill": [
+        255,
+        247,
+        230
+      ],
+      "footerTone": "light",
+      "phrase": {
+        "solo": {
+          "title": [
+            "고단한 하루,",
+            "이제 쉬어요"
+          ],
+          "sub": [
+            "{nameHonor}, 포근한 밤 되세요"
+          ],
+          "accents": {
+            "{nameHonor}, 포근한 밤 되세요": [
+              255,
+              224,
+              148
+            ]
+          }
+        },
+        "to": {
+          "title": [
+            "고단한 하루,",
+            "이제 쉬어요"
+          ],
+          "sub": [
+            "{recipientHonor}께",
+            "{nameBare} 올림"
+          ]
+        }
+      },
+      "y": 0.075
+    },
+    {
+      "id": "2026-12-02-20-silver-grass",
+      "date": "2026-12-02",
+      "slot": "20",
+      "postTitle": "수요일 밤 인사말 글귀, 12월 겨울밤 풍경 6장",
+      "postUrl": "https://blog.naver.com/kkikki_i/224501713198",
+      "label": "억새 능선 해넘이",
+      "bg": "assets/backgrounds/2026-12-02-20-silver-grass.webp",
+      "thumb": "assets/thumbs/2026-12-02-20-silver-grass.webp",
+      "layout": "top-left",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 112,
+      "subFamily": "barun",
+      "subWeight": "B",
+      "subSize": 50,
+      "fill": [
+        40,
+        46,
+        60
+      ],
+      "footerTone": "light",
+      "phrase": {
+        "solo": {
+          "title": [
+            "노을빛처럼",
+            "고운 저녁"
+          ],
+          "sub": [
+            "{nameHonor}, 포근한 저녁 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "노을빛처럼",
+            "고운 저녁"
+          ],
+          "sub": [
+            "{recipientHonor}께",
+            "{nameBare} 올림"
+          ]
+        }
+      },
+      "y": 0.075
+    },
+    {
+      "id": "2026-12-02-20-riverside-stars",
+      "date": "2026-12-02",
+      "slot": "20",
+      "postTitle": "수요일 밤 인사말 글귀, 12월 겨울밤 풍경 6장",
+      "postUrl": "https://blog.naver.com/kkikki_i/224501713198",
+      "label": "서리 강변 별밤",
+      "bg": "assets/backgrounds/2026-12-02-20-riverside-stars.webp",
+      "thumb": "assets/thumbs/2026-12-02-20-riverside-stars.webp",
+      "layout": "vertical-right",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "B",
+      "titleSize": 100,
+      "subFamily": "dodum",
+      "subWeight": "R",
+      "subSize": 54,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "phrase": {
+        "solo": {
+          "title": [
+            "별 뜬 밤"
+          ],
+          "sub": [
+            "{nameHonor}",
+            "늘 고마워요"
+          ],
+          "accents": {
+            "늘 고마워요": [
+              255,
+              224,
+              148
+            ]
+          }
+        },
+        "to": {
+          "title": [
+            "별 뜬 밤"
+          ],
+          "sub": [
+            "{recipientHonor}",
+            "{nameBare} 올림"
+          ],
+          "accents": {
+            "{nameBare} 올림": [
+              255,
+              224,
+              148
+            ]
+          }
+        }
+      },
+      "bodyDy": 150
+    },
+    {
+      "id": "2026-12-02-20-village-window",
+      "date": "2026-12-02",
+      "slot": "20",
+      "postTitle": "수요일 밤 인사말 글귀, 12월 겨울밤 풍경 6장",
+      "postUrl": "https://blog.naver.com/kkikki_i/224501713198",
+      "label": "눈 쌓인 돌담과 창",
+      "bg": "assets/backgrounds/2026-12-02-20-village-window.webp",
+      "thumb": "assets/thumbs/2026-12-02-20-village-window.webp",
+      "layout": "stagger-right",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "B",
+      "titleSize": 104,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "phrase": {
+        "solo": {
+          "title": [
+            "창가 불빛처럼",
+            "따뜻한 밤"
+          ],
+          "sub": [
+            "{nameHonor}께 전해요"
+          ],
+          "accents": {
+            "따뜻한 밤": [
+              255,
+              224,
+              148
+            ]
+          }
+        },
+        "to": {
+          "title": [
+            "창가 불빛처럼",
+            "따뜻한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께",
+            "{nameBare} 올림"
+          ],
+          "accents": {
+            "따뜻한 밤": [
+              255,
+              224,
+              148
+            ]
+          }
+        }
+      },
+      "y": 0.1,
+      "stagger": 100
+    },
+    {
+      "id": "2026-12-02-20-coastal-rocks",
+      "date": "2026-12-02",
+      "slot": "20",
+      "postTitle": "수요일 밤 인사말 글귀, 12월 겨울밤 풍경 6장",
+      "postUrl": "https://blog.naver.com/kkikki_i/224501713198",
+      "label": "바닷가 갯바위 해질녘",
+      "bg": "assets/backgrounds/2026-12-02-20-coastal-rocks.webp",
+      "thumb": "assets/thumbs/2026-12-02-20-coastal-rocks.webp",
+      "layout": "mid-band",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 100,
+      "subFamily": "dodum",
+      "subWeight": "R",
+      "subSize": 52,
+      "fill": [
+        44,
+        44,
+        62
+      ],
+      "footerTone": "light",
+      "phrase": {
+        "solo": {
+          "title": [
+            "잔잔한 바다처럼"
+          ],
+          "sub": [
+            "{nameHonor}, 마음도 잔잔한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "잔잔한 바다처럼"
+          ],
+          "sub": [
+            "{recipientHonor}께",
+            "{nameBare} 올림"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-02-20-lake-moon",
+      "date": "2026-12-02",
+      "slot": "20",
+      "postTitle": "수요일 밤 인사말 글귀, 12월 겨울밤 풍경 6장",
+      "postUrl": "https://blog.naver.com/kkikki_i/224501713198",
+      "label": "호숫가 달밤",
+      "bg": "assets/backgrounds/2026-12-02-20-lake-moon.webp",
+      "thumb": "assets/thumbs/2026-12-02-20-lake-moon.webp",
+      "layout": "vertical-left",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 104,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 52,
+      "fill": [
+        255,
+        247,
+        230
+      ],
+      "footerTone": "light",
+      "phrase": {
+        "solo": {
+          "title": [
+            "달빛 아래",
+            "편안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}",
+            "좋은 꿈 꾸세요"
+          ],
+          "accents": {
+            "좋은 꿈 꾸세요": [
+              255,
+              224,
+              148
+            ]
+          }
+        },
+        "to": {
+          "title": [
+            "달빛 아래",
+            "편안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}",
+            "{nameBare} 올림"
+          ]
+        }
+      },
+      "bodyDy": 150
+    }
+  ]
+}

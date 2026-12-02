@@ -1,4 +1,14 @@
-import { CARDS, cardById, honorific, bareName } from "./cards.js";
+import {
+  loadManifest,
+  cardById,
+  latestDate,
+  groupByDate,
+  cardsOnDate,
+  honorific,
+  bareName,
+  formatKoreanDate,
+  slotLabel,
+} from "./cards.js";
 import {
   composeCard,
   exportPng,
@@ -12,21 +22,41 @@ import {
 const $ = (id) => document.getElementById(id);
 
 const state = {
+  cards: [],
   step: "pick",
   cardId: null,
   name: "",
   recipient: "",
   canvas: null,
+  featuredDate: null, // date shown in the top section
+  archiveShown: 1, // how many past dates are visible
 };
 
 const toastEl = $("toast");
 let toastTimer = 0;
+const PAST_PAGE = 1; // dates per '더 보기'
 
 function toast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.add("is-on");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toastEl.classList.remove("is-on"), 3200);
+}
+
+function query() {
+  const q = new URLSearchParams(location.search);
+  return { date: q.get("d") || "", card: q.get("card") || "" };
+}
+
+function setQuery(next, replace = true) {
+  const q = new URLSearchParams(location.search);
+  for (const [k, v] of Object.entries(next)) {
+    if (v) q.set(k, v);
+    else q.delete(k);
+  }
+  const url = `${location.pathname}${q.toString() ? `?${q}` : ""}${location.hash}`;
+  if (replace) history.replaceState(null, "", url);
+  else history.pushState(null, "", url);
 }
 
 function setStep(step) {
@@ -42,7 +72,7 @@ function setStep(step) {
   });
   document.body.classList.remove("step-pick", "step-name", "step-preview");
   document.body.classList.add(`step-${step}`);
-  window.scrollTo({ top: 0, behavior: "instant" });
+  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
 }
 
 function updateHint() {
@@ -82,33 +112,121 @@ function validateName() {
   return true;
 }
 
-function renderGrid() {
-  const grid = $("card-grid");
-  grid.innerHTML = "";
-  for (const card of CARDS) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "card-btn";
-    btn.dataset.id = card.id;
-    btn.setAttribute("aria-pressed", "false");
-    btn.innerHTML = `<img src="${card.src}" alt="${card.label} 풍경" width="432" height="540"><span class="name">${card.label}</span>`;
-    btn.addEventListener("click", () => selectCard(card.id));
-    grid.appendChild(btn);
-  }
+function cardButton(card) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "card-btn";
+  btn.dataset.id = card.id;
+  btn.setAttribute("aria-pressed", "false");
+  const img = document.createElement("img");
+  img.src = card.thumb || card.src;
+  img.alt = `${card.label} 풍경`;
+  img.width = 360;
+  img.height = 450;
+  img.loading = "lazy";
+  img.decoding = "async";
+  const name = document.createElement("span");
+  name.className = "name";
+  name.textContent = card.label;
+  btn.append(img, name);
+  btn.addEventListener("click", () => selectCard(card.id));
+  return btn;
 }
 
-function selectCard(id) {
-  state.cardId = id;
+function dateHeading(date, slotHintCards) {
+  const slots = [...new Set((slotHintCards || []).map((c) => slotLabel(c.slot)).filter(Boolean))];
+  const slotTxt = slots.length ? ` ${slots.join("·")}` : "";
+  return `${formatKoreanDate(date)}${slotTxt}`;
+}
+
+function renderPick() {
+  const today = latestDate(state.cards);
+  const featured = state.featuredDate && cardsOnDate(state.cards, state.featuredDate).length
+    ? state.featuredDate
+    : today;
+  state.featuredDate = featured;
+
+  const featuredCards = cardsOnDate(state.cards, featured);
+  const isToday = featured === today;
+  $("today-title").textContent = isToday ? "오늘의 카드" : "이 날의 카드";
+  $("today-sub").textContent = dateHeading(featured, featuredCards);
+  const post = featuredCards.find((c) => c.postUrl && c.postTitle);
+  const link = $("today-post");
+  if (post?.postUrl) {
+    link.hidden = false;
+    link.href = post.postUrl;
+    link.textContent = "이 날의 블로그 글 보기";
+  } else {
+    link.hidden = true;
+    link.removeAttribute("href");
+  }
+  const backToday = $("back-today");
+  if (!isToday) {
+    backToday.hidden = false;
+  } else {
+    backToday.hidden = true;
+  }
+
+  const grid = $("today-grid");
+  grid.innerHTML = "";
+  featuredCards.forEach((c) => grid.appendChild(cardButton(c)));
+
+  const groups = groupByDate(state.cards).filter((g) => g.date !== featured);
+  const archive = $("archive");
+  const wrap = $("archive-groups");
+  wrap.innerHTML = "";
+  if (!groups.length) {
+    archive.hidden = true;
+    $("more-past").hidden = true;
+    return;
+  }
+  archive.hidden = false;
+  const show = groups.slice(0, state.archiveShown);
+  for (const g of show) {
+    const sec = document.createElement("section");
+    sec.className = "date-group";
+    const h = document.createElement("h3");
+    h.textContent = dateHeading(g.date, g.cards);
+    const sub = document.createElement("p");
+    sub.className = "date-group-sub";
+    const first = g.cards.find((c) => c.postTitle);
+    sub.textContent = first?.postTitle || "";
+    const ggrid = document.createElement("div");
+    ggrid.className = "card-grid";
+    g.cards.forEach((c) => ggrid.appendChild(cardButton(c)));
+    sec.append(h, sub, ggrid);
+    wrap.appendChild(sec);
+  }
+  const more = $("more-past");
+  if (groups.length > state.archiveShown) {
+    more.hidden = false;
+    more.textContent = `더 보기 (지난 날짜 ${groups.length - state.archiveShown}일)`;
+  } else {
+    more.hidden = true;
+  }
+
+  if (state.cardId) markSelected(state.cardId);
+}
+
+function markSelected(id) {
   document.querySelectorAll(".card-btn").forEach((btn) => {
     const on = btn.dataset.id === id;
     btn.classList.toggle("is-selected", on);
     btn.setAttribute("aria-pressed", on ? "true" : "false");
   });
+}
+
+function selectCard(id) {
+  const card = cardById(state.cards, id);
+  if (!card) return;
+  state.cardId = id;
+  markSelected(id);
   $("pick-next").disabled = false;
+  setQuery({ card: id, d: query().date || "" });
 }
 
 async function drawPreview() {
-  const card = cardById(state.cardId);
+  const card = cardById(state.cards, state.cardId);
   if (!card) return;
   const status = $("preview-status");
   status.textContent = "카드를 그리고 있습니다…";
@@ -185,39 +303,22 @@ async function onShare() {
     const blob = await exportPng(state.canvas);
     const name = fileName(state.name, "png");
     const file = new File([blob], name, { type: "image/png" });
-    const payload = {
-      files: [file],
-      title: "안부 카드",
-      text: "끼끼네 사랑방에서 만든 안부 카드입니다.",
-    };
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share(payload);
+      await navigator.share({
+        files: [file],
+        title: "안부 카드",
+        text: "끼끼네 사랑방에서 만든 안부 카드입니다.",
+      });
       toast("보내기 창을 열었습니다.");
-      btn.disabled = false;
-      return;
-    }
-    if (navigator.share) {
-      downloadBlob(blob, name);
-      try {
-        await navigator.share({
-          title: "안부 카드",
-          text: "끼끼네 사랑방에서 만든 안부 카드입니다. 방금 저장한 사진을 첨부해 보내 주세요.",
-        });
-      } catch (e) {
-        if (e && e.name === "AbortError") { btn.disabled = false; return; }
-      }
-      toast("이 브라우저에서는 사진 바로 보내기를 지원하지 않습니다. 저장한 사진을 카카오톡이나 문자에 첨부해 주세요.");
-      btn.disabled = false;
       return;
     }
     downloadBlob(blob, name);
-    status.textContent = "이 브라우저에서는 바로 보내기를 쓸 수 없습니다. 저장된 사진을 카카오톡이나 문자에서 첨부해 보내 주세요.";
-    toast("사진을 저장했습니다. 카카오톡이나 문자에서 첨부해 보내 주세요.");
-  } catch (err) {
-    if (err && err.name === "AbortError") {
-      btn.disabled = false;
-      return;
+    toast("사진을 저장했습니다. 카카오톡이나 문자에서 사진을 첨부해 보내 주세요.");
+    if (!navigator.share && !navigator.canShare) {
+      status.textContent = "이 브라우저에서는 바로 보내기를 쓸 수 없습니다. 저장된 사진을 카카오톡이나 문자에서 첨부해 보내 주세요.";
     }
+  } catch (err) {
+    if (err && err.name === "AbortError") return;
     console.error(err);
     toast("보내기에 실패했습니다. 저장하기를 눌러 사진을 받아 주세요.");
   } finally {
@@ -225,19 +326,21 @@ async function onShare() {
   }
 }
 
+function openNameStep() {
+  if (!state.cardId) {
+    toast("카드를 하나 골라 주세요.");
+    return;
+  }
+  const card = cardById(state.cards, state.cardId);
+  const when = `${formatKoreanDate(card.date)}${slotLabel(card.slot) ? " " + slotLabel(card.slot) : ""}`;
+  $("chosen-label").textContent = `고른 카드: ${card.label} (${when})`;
+  setStep("name");
+  $("name-input").focus();
+}
+
 async function boot() {
-  renderGrid();
-  $("date-chip-live").textContent = `날짜는 ${seoulDateChip()}입니다.`;
-  $("pick-next").addEventListener("click", () => {
-    if (!state.cardId) {
-      toast("카드를 하나 골라 주세요.");
-      return;
-    }
-    const card = cardById(state.cardId);
-    $("chosen-label").textContent = `고른 카드: ${card.label}`;
-    setStep("name");
-    $("name-input").focus();
-  });
+  $("date-chip-live").textContent = `카드에 들어가는 날짜는 오늘(${seoulDateChip()})입니다.`;
+  $("pick-next").addEventListener("click", openNameStep);
   $("name-back").addEventListener("click", () => setStep("pick"));
   $("name-next").addEventListener("click", async () => {
     if (!validateName()) {
@@ -253,20 +356,71 @@ async function boot() {
   $("save-png").addEventListener("click", onSavePng);
   $("save-mms").addEventListener("click", onSaveMms);
   $("share-btn").addEventListener("click", onShare);
+  $("more-past").addEventListener("click", () => {
+    state.archiveShown += PAST_PAGE;
+    renderPick();
+    $("archive").scrollIntoView({ block: "start", behavior: "smooth" });
+  });
+  $("back-today").addEventListener("click", (e) => {
+    e.preventDefault();
+    state.featuredDate = latestDate(state.cards);
+    setQuery({ d: "", card: state.cardId || "" });
+    renderPick();
+  });
   updateHint();
 
   try {
+    const { cards } = await loadManifest();
+    state.cards = cards;
     await loadFonts();
-    await Promise.all(CARDS.map((c) => loadImage(c.src)));
+
+    const q = query();
+    const today = latestDate(cards);
+    if (q.date && cardsOnDate(cards, q.date).length) {
+      state.featuredDate = q.date;
+    } else {
+      state.featuredDate = today;
+    }
+    // If a deep-linked card is on another date, show that date.
+    if (q.card) {
+      const found = cardById(cards, q.card);
+      if (found) {
+        if (!q.date) state.featuredDate = found.date;
+        renderPick();
+        selectCard(found.id);
+        // Make sure archive is open enough if the card is in the past section
+        if (found.date !== state.featuredDate) {
+          const groups = groupByDate(cards).filter((g) => g.date !== state.featuredDate);
+          const idx = groups.findIndex((g) => g.date === found.date);
+          if (idx >= 0) state.archiveShown = Math.max(state.archiveShown, idx + 1);
+          renderPick();
+          selectCard(found.id);
+        }
+      } else {
+        renderPick();
+      }
+    } else {
+      renderPick();
+    }
+
     $("boot-status").hidden = true;
+    $("pick-panels").hidden = false;
   } catch (err) {
     console.error(err);
-    $("boot-status").textContent = "글꼴이나 그림을 불러오지 못했습니다. 페이지를 다시 열어 주세요.";
+    $("boot-status").textContent = "카드 목록을 불러오지 못했습니다. 페이지를 다시 열어 주세요.";
   }
 
-  // Playwright / 콘솔에서 바로 시험할 수 있게 열어 둡니다.
+  window.addEventListener("popstate", () => {
+    const q = query();
+    if (q.date && cardsOnDate(state.cards, q.date).length) state.featuredDate = q.date;
+    else state.featuredDate = latestDate(state.cards);
+    renderPick();
+    if (q.card && cardById(state.cards, q.card)) selectCard(q.card);
+    setStep("pick");
+  });
+
   window.NameCard = {
-    CARDS,
+    get CARDS() { return state.cards; },
     composeCard,
     exportPng,
     exportMms,
@@ -276,6 +430,8 @@ async function boot() {
     drawPreview,
     setStep,
     selectCard,
+    renderPick,
+    loadManifest,
   };
 }
 

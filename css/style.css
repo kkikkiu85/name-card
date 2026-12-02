@@ -302,3 +302,39 @@ body.step-pick .site-footer { margin-bottom: 88px; }
 body.step-name .lead,
 body.step-preview .lead { display: none; }
 .btn-primary:disabled { background: #c8b8b4; border-color: #b5a6a2; color: #fff; opacity: 1; }
+
+.panel { margin: 0 0 28px; }
+.panel-title {
+  margin: 0 0 4px;
+  font-family: var(--font-b);
+  font-size: 1.22rem;
+}
+.panel-sub {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.panel-links {
+  margin: 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.panel-links a {
+  color: var(--accent);
+  font-family: var(--font-b);
+  text-underline-offset: 3px;
+}
+.date-group { margin: 0 0 22px; }
+.date-group h3 {
+  margin: 0 0 2px;
+  font-family: var(--font-b);
+  font-size: 1.08rem;
+}
+.date-group-sub {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+#more-past { margin: 4px 0 16px; }
+#pick-panels[hidden] { display: none !important; }

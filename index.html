@@ -35,7 +35,23 @@
     <main>
       <section id="step-pick" aria-labelledby="pick-title">
         <h2 id="pick-title" class="visually-hidden" style="position:absolute;left:-9999px">카드 고르기</h2>
-        <div id="card-grid" class="card-grid"></div>
+        <div id="pick-panels" hidden>
+          <div class="panel" id="today-panel">
+            <h2 id="today-title" class="panel-title">오늘의 카드</h2>
+            <p id="today-sub" class="panel-sub"></p>
+            <p class="panel-links">
+              <a id="today-post" hidden href="#" rel="noopener">이 날의 블로그 글 보기</a>
+              <a id="back-today" hidden href="./">오늘의 카드 보기</a>
+            </p>
+            <div id="today-grid" class="card-grid"></div>
+          </div>
+          <div class="panel" id="archive">
+            <h2 class="panel-title">지난 카드</h2>
+            <p class="panel-sub">예전에 올린 풍경에도 이름을 넣어 보낼 수 있습니다.</p>
+            <div id="archive-groups"></div>
+            <button type="button" class="btn btn-ghost" id="more-past" hidden>더 보기</button>
+          </div>
+        </div>
         <div class="actions actions-sticky">
           <button type="button" class="btn btn-primary" id="pick-next" disabled>이 카드로 다음</button>
         </div>

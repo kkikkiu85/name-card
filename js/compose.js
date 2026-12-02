@@ -1,6 +1,6 @@
 /** 캔버스 합성. 글자는 사진 모델이 아니라 이 파일에서만 그립니다. */
 
-import { GOLD } from "./cards.js";
+const GOLD = [255, 224, 148];
 
 export const CANVAS_W = 1080;
 export const CANVAS_H = 1350;
@@ -112,13 +112,14 @@ function fitSize(ctx, family, weight, lines, start, maxW, minSize = 44) {
 }
 
 /** 가로 여러 줄을 그림자/헤일로와 함께 오프스크린에 그립니다. */
-function renderLines(lines, fontSpec, size, fill, align = "left", gap = 1.3, shadow = 6, halo = false, accents = null, stroke = 0) {
+function renderLines(lines, fontSpec, size, fill, align = "left", gap = 1.3, shadow = 6, halo = false, accents = null, stroke = 0, offsets = null) {
   const canvasProbe = document.createElement("canvas");
   const probe = canvasProbe.getContext("2d");
   const font = `${size}px "${fontSpec}"`;
   probe.font = font;
   const widths = lines.map((s) => probe.measureText(s).width);
-  const tw = Math.max(0, ...widths);
+  offsets = offsets || lines.map(() => 0);
+  const tw = Math.max(0, ...widths.map((w, i) => w + (offsets[i] || 0)));
   const th = lines.length ? size * gap * (lines.length - 1) + size : 0;
   const pad = shadow * 4 + 10 + stroke;
   const W = Math.ceil(tw + pad * 2);
@@ -136,9 +137,9 @@ function renderLines(lines, fontSpec, size, fill, align = "left", gap = 1.3, sha
   for (let i = 0; i < lines.length; i++) {
     const s = lines[i];
     const lw = widths[i];
-    let lx = pad;
+    let lx = pad + (offsets[i] || 0);
     if (align === "right") lx = pad + tw - lw;
-    else if (align === "center") lx = pad + (tw - lw) / 2;
+    else if (align === "center") lx = pad + (tw - lw) / 2 + (offsets[i] || 0);
     const ly = pad + i * size * gap;
     const col = (accents && accents[s]) || fill;
     if (halo) {
@@ -328,6 +329,9 @@ function layoutElements(card, copy, chip, probe) {
   const tone = card.tone || "light";
   const halo = tone === "dark";
   const fill = card.fill || (tone === "light" ? [255, 255, 255] : [44, 40, 38]);
+  const titleFill = card.titleFill || fill;
+  const subFill = card.subFill || fill;
+  const chipFill = card.chipFill || fill;
   const title = copy.title || [];
   const subs = copy.sub || [];
   const accents = copy.accents || null;
@@ -351,14 +355,16 @@ function layoutElements(card, copy, chip, probe) {
     const stepT = title.length ? fitVstep(title, tSize, 1.12, maxH) : 1.12;
     const stepS = subs.length ? fitVstep(subs, sSize, 1.12, maxH) : 1.12;
     let tImg = null, sImg = null;
-    if (title.length) tImg = renderVertical(title, fontSpec(tfam, twt), tSize, fill, stepT, 1.22, 7, halo, accents, tStroke);
-    if (subs.length) sImg = renderVertical(subs, fontSpec(sfam, swt), sSize, fill, stepS, 1.28, 5, halo, accents, 0);
-    const gap = 56;
-    const y0 = Math.round(CANVAS_H * 0.11);
+    if (title.length) tImg = renderVertical(title, fontSpec(tfam, twt), tSize, titleFill, stepT, 1.22, 7, halo, accents, tStroke);
+    if (subs.length) sImg = renderVertical(subs, fontSpec(sfam, swt), sSize, subFill, stepS, 1.28, 5, halo, accents, 0);
+    const gap = card.colGap ?? 56;
+    const y0 = Math.round(CANVAS_H * (card.y != null ? Number(card.y) : 0.11));
     const tW = tImg ? tImg.width : 0;
     const sW = sImg ? sImg.width : 0;
     const totalW = tW + (tImg && sImg ? gap : 0) + sW;
-    const xEdge = right ? CANVAS_W - SIDE : SIDE + totalW;
+    const xEdge = card.x != null
+      ? Math.round(CANVAS_W * Number(card.x))
+      : (right ? CANVAS_W - SIDE : SIDE + totalW);
     let cur = xEdge;
     const bodyDy = card.bodyDy ?? (tImg && sImg ? 90 : 0);
     if (tImg) {
@@ -370,7 +376,7 @@ function layoutElements(card, copy, chip, probe) {
     const bot = y0 + Math.max(tImg ? tImg.height : 0, sImg ? sImg.height + bodyDy : 0);
     let box = [left, y0, xEdge, bot];
     if (chip) {
-      const cImg = renderLines([chip], fontSpec("barun", "B"), 42, fill, "left", 1.2, 4, halo);
+      const cImg = renderLines([chip], fontSpec("barun", "B"), 42, chipFill, "left", 1.2, 4, halo);
       const cx0 = right ? xEdge - cImg.width : left;
       add("chip", cImg, cx0 - cImg.pad, y0 - cImg.height - 34 - cImg.pad);
       box = [Math.min(box[0], cx0), y0 - cImg.height - 34, Math.max(box[2], cx0 + cImg.width), box[3]];
@@ -385,9 +391,9 @@ function layoutElements(card, copy, chip, probe) {
   if (subs.length) sSize = fitSize(probe, sfam, swt, subs, sSize, maxW, 40);
 
   const items = [];
-  if (chip) items.push({ name: "chip", lines: [chip], font: fontSpec("barun", "B"), size: 42, gap: 1.2, shadow: 4, stroke: 0, after: gapCt, align: null });
-  if (title.length) items.push({ name: "title", lines: title, font: fontSpec(tfam, twt), size: tSize, gap: tGap, shadow: 7, stroke: tStroke, after: subs.length ? gapTs : 0, align: null });
-  if (subs.length) items.push({ name: "sub", lines: subs, font: fontSpec(sfam, swt), size: sSize, gap: sGap, shadow: 5, stroke: 0, after: 0, align: null });
+  if (chip) items.push({ name: "chip", lines: [chip], font: fontSpec("barun", "B"), size: 42, gap: 1.2, shadow: 4, stroke: 0, after: gapCt, fill: chipFill, offsets: null });
+  if (title.length) items.push({ name: "title", lines: title, font: fontSpec(tfam, twt), size: tSize, gap: tGap, shadow: 7, stroke: tStroke, after: subs.length ? gapTs : 0, fill: titleFill, offsets: null });
+  if (subs.length) items.push({ name: "sub", lines: subs, font: fontSpec(sfam, swt), size: sSize, gap: sGap, shadow: 5, stroke: 0, after: 0, fill: subFill, offsets: null });
 
   const blockH = () => {
     let h = 0;
@@ -405,7 +411,7 @@ function layoutElements(card, copy, chip, probe) {
     let cur = yTop;
     let ux0 = 1e9, uy0 = yTop, ux1 = -1e9, uy1 = yTop;
     for (const it of items) {
-      const img = renderLines(it.lines, it.font, it.size, fill, align, it.gap, it.shadow, halo, accents, it.stroke);
+      const img = renderLines(it.lines, it.font, it.size, it.fill || fill, align, it.gap, it.shadow, halo, accents, it.stroke, it.offsets);
       const x = xpos(align, img.width, img.pad);
       add(it.name, img, x, cur - img.pad);
       ux0 = Math.min(ux0, x + img.pad);
@@ -421,13 +427,14 @@ function layoutElements(card, copy, chip, probe) {
     const bh = blockH();
     let y = { top: 120, mid: (CANVAS_H - bh) / 2 - 40, lower: CANVAS_H * 0.6, bottom: CANVAS_H - bh - 150 }[vert];
     if (vert === "lower") y = Math.min(y, CANVAS_H - bh - 230);
+    if (card.y != null) y = Math.round(CANVAS_H * Number(card.y));
     const box = putGroup(align, y);
     return { els, box, scrim: "ellipse" };
   }
 
   if (lay === "mid-band") {
     const bh = blockH();
-    const y = (CANVAS_H - bh) / 2;
+    const y = card.y != null ? Math.round(CANVAS_H * Number(card.y)) : (CANVAS_H - bh) / 2;
     const box = putGroup("center", y);
     return { els, box, scrim: "band" };
   }
@@ -445,6 +452,20 @@ function layoutElements(card, copy, chip, probe) {
     const ry = y - 34;
     els.push({ name: "rule", canvas: rule, x: SIDE, y: ry, pad: 0, w: 160, h: 8 });
     return { els, box: [box[0], Math.min(box[1], ry), box[2], box[3]], scrim: "ellipse" };
+  }
+
+  if (lay === "stagger-left" || lay === "stagger-right") {
+    const stepX = card.stagger || 90;
+    const n = title.length;
+    let offs = [];
+    for (let i = 0; i < n; i++) offs.push(i * stepX);
+    if (lay === "stagger-right") offs = offs.slice().reverse();
+    const titleItem = items.find((it) => it.name === "title");
+    if (titleItem) titleItem.offsets = offs;
+    const bh = blockH();
+    const y = card.y != null ? Math.round(CANVAS_H * Number(card.y)) : (CANVAS_H - bh) / 2 - 20;
+    const box = putGroup("left", y);
+    return { els, box, scrim: "ellipse" };
   }
 
   throw new Error(`알 수 없는 레이아웃: ${lay}`);

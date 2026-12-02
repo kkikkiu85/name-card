@@ -1,11 +1,4 @@
-/** 12월 안부 카드 8장. 레이아웃·글꼴·문구는 greeting-playbook.md 기준. */
-
-export const WHITE = [255, 255, 255];
-export const CREAM = [255, 244, 222];
-export const GOLD = [255, 224, 148];
-export const INK = [44, 40, 38];
-export const CAMELLIA = [92, 22, 28];
-export const INK_BLUE = [40, 46, 60];
+/** 카드 목록은 cards/manifest.json에서 불러옵니다. */
 
 export function honorific(name) {
   const n = String(name || "").trim();
@@ -28,234 +21,85 @@ export function iGa(name) {
   return "이";
 }
 
-export const CARDS = [
-  {
-    id: "morning-mist",
-    label: "새벽 산 운해",
-    src: "assets/backgrounds/bg-morning.jpg",
-    layout: "mid-center",
-    tone: "light",
-    titleFamily: "nanum",
-    titleWeight: "EB",
-    titleSize: 110,
-    subFamily: "barun",
-    subWeight: "R",
-    subSize: 50,
-    fill: WHITE,
-    footerTone: "dark",
-    copy({ name, recipient }) {
-      if (recipient) {
-        return {
-          title: [`${honorific(recipient)}께`],
-          sub: [`${bareName(name)}${iGa(name)} 전하는 아침 인사`, "오늘도 평안하세요"],
-        };
-      }
-      return {
-        title: [`${honorific(name)},`],
-        sub: ["좋은 아침입니다", "오늘도 따뜻하게 지내세요"],
-      };
-    },
-  },
-  {
-    id: "night-hanok",
-    label: "눈 내린 한옥",
-    src: "assets/backgrounds/bg-night.jpg",
-    layout: "mid-band",
-    tone: "light",
-    titleFamily: "brush",
-    titleWeight: "R",
-    titleSize: 118,
-    titleStroke: 2,
-    subFamily: "dodum",
-    subWeight: "R",
-    subSize: 52,
-    fill: CREAM,
-    footerTone: "light",
-    copy({ name, recipient }) {
-      if (recipient) {
-        return {
-          title: ["평안한 밤"],
-          sub: [`${honorific(recipient)}께 전하는 밤 인사`, `${bareName(name)} 올림`],
-        };
-      }
-      return {
-        title: ["평안한 밤"],
-        sub: [`${honorific(name)}, 편히 쉬세요`, "따뜻한 밤 되세요"],
-      };
-    },
-  },
-  {
-    id: "east-sea",
-    label: "동해 새벽",
-    src: "assets/backgrounds/bg-weekday.jpg",
-    layout: "lower-center",
-    tone: "light",
-    titleFamily: "nanum",
-    titleWeight: "B",
-    titleSize: 104,
-    subFamily: "barun",
-    subWeight: "R",
-    subSize: 50,
-    fill: WHITE,
-    footerTone: "light",
-    copy({ name, recipient }) {
-      if (recipient) {
-        return {
-          title: [`${honorific(recipient)}께`],
-          sub: [`${bareName(name)}${iGa(name)} 전합니다`, "오늘도 건강하세요"],
-          accents: { "오늘도 건강하세요": GOLD },
-        };
-      }
-      return {
-        title: [honorific(name)],
-        sub: ["오늘도 건강하세요"],
-        accents: { "오늘도 건강하세요": GOLD },
-      };
-    },
-  },
-  {
-    id: "winter-river",
-    label: "서리 낀 강가",
-    src: "assets/backgrounds/bg-winter-river.jpg",
-    layout: "bottom-left",
-    tone: "light",
-    titleFamily: "brush",
-    titleWeight: "R",
-    titleSize: 112,
-    titleStroke: 2,
-    subFamily: "barun",
-    subWeight: "B",
-    subSize: 50,
-    fill: WHITE,
-    footerTone: "dark",
-    copy({ name, recipient }) {
-      if (recipient) {
-        return {
-          title: ["포근한 하루"],
-          sub: [`${honorific(recipient)}께`, `${bareName(name)} 올림`],
-        };
-      }
-      return {
-        title: ["포근한 하루"],
-        sub: [`${honorific(name)}께 전합니다`, "마음 따뜻한 하루 되세요"],
-      };
-    },
-  },
-  {
-    id: "camellia",
-    label: "눈 속 동백",
-    src: "assets/backgrounds/bg-camellia-snow.jpg",
-    layout: "vertical-right",
-    tone: "dark",
-    titleFamily: "brush",
-    titleWeight: "R",
-    titleSize: 104,
-    titleStroke: 2,
-    subFamily: "nanum",
-    subWeight: "B",
-    subSize: 44,
-    fill: CAMELLIA,
-    footerTone: "dark",
-    bodyDy: 90,
-    copy({ name, recipient }) {
-      if (recipient) {
-        return {
-          title: [honorific(recipient)],
-          sub: [`${bareName(name)} 올림`, "따뜻하게"],
-        };
-      }
-      return {
-        title: [honorific(name)],
-        sub: ["눈 속에서도", "따뜻하게"],
-      };
-    },
-  },
-  {
-    id: "nandina",
-    label: "남천 열매",
-    src: "assets/backgrounds/bg-nandina-snow.jpg",
-    layout: "lower-third-left",
-    tone: "light",
-    titleFamily: "brush",
-    titleWeight: "R",
-    titleSize: 118,
-    titleStroke: 2,
-    subFamily: "nanum",
-    subWeight: "B",
-    subSize: 50,
-    fill: WHITE,
-    footerTone: "light",
-    copy({ name, recipient }) {
-      if (recipient) {
-        return {
-          title: [honorific(recipient)],
-          sub: [`${bareName(name)}${iGa(name)} 전합니다`, "마음 따뜻한 하루 되세요"],
-        };
-      }
-      return {
-        title: [honorific(name)],
-        sub: ["남천 열매처럼", "마음 따뜻한 하루 되세요"],
-      };
-    },
-  },
-  {
-    id: "persimmon",
-    label: "까치밥 감나무",
-    src: "assets/backgrounds/bg-persimmon-frost.jpg",
-    layout: "bottom-right",
-    tone: "light",
-    titleFamily: "brush",
-    titleWeight: "R",
-    titleSize: 112,
-    titleStroke: 2,
-    subFamily: "barun",
-    subWeight: "R",
-    subSize: 48,
-    fill: WHITE,
-    footerTone: "dark",
-    copy({ name, recipient }) {
-      if (recipient) {
-        return {
-          title: ["따뜻한 하루"],
-          sub: [`${honorific(recipient)}께`, `${bareName(name)} 올림`, "웃음 가득한 하루 되세요"],
-        };
-      }
-      return {
-        title: ["따뜻한 하루"],
-        sub: [honorific(name), "오늘도 소중한 사람과", "웃음 가득한 하루 되세요"],
-      };
-    },
-  },
-  {
-    id: "temple",
-    label: "눈 덮인 산사",
-    src: "assets/backgrounds/bg-temple-snow.jpg",
-    layout: "vertical-left",
-    tone: "dark",
-    titleFamily: "nanum",
-    titleWeight: "EB",
-    titleSize: 92,
-    subFamily: "dodum",
-    subWeight: "R",
-    subSize: 50,
-    fill: INK_BLUE,
-    footerTone: "dark",
-    bodyDy: 90,
-    copy({ name, recipient }) {
-      if (recipient) {
-        return {
-          title: ["고요한 아침"],
-          sub: [honorific(recipient), `${bareName(name)} 올림`],
-        };
-      }
-      return {
-        title: ["고요한 아침"],
-        sub: [honorific(name), "하루를 여세요"],
-      };
-    },
-  },
-];
+const WEEKDAYS = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
 
-export function cardById(id) {
-  return CARDS.find((c) => c.id === id);
+/** YYYY-MM-DD (KST 날짜) → '12월 3일 목요일' */
+export function formatKoreanDate(isoDate) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate || "");
+  if (!m) return isoDate || "";
+  const dt = new Date(`${m[1]}-${m[2]}-${m[3]}T12:00:00+09:00`);
+  const week = WEEKDAYS[dt.getUTCDay()];
+  return `${Number(m[2])}월 ${Number(m[3])}일 ${week}`;
+}
+
+export function slotLabel(slot) {
+  if (slot === "07") return "아침";
+  if (slot === "20") return "밤";
+  return "";
+}
+
+function fillTemplate(str, ctx) {
+  return String(str).replace(/\{(nameHonor|nameBare|recipientHonor|iGa)\}/g, (_, k) => ctx[k] || "");
+}
+
+export function applyPhrase(card, { name, recipient } = {}) {
+  const pack = (recipient ? card.phrase?.to : null) || card.phrase?.solo || { title: ["{nameHonor}"], sub: ["좋은 하루 되세요"] };
+  const ctx = {
+    nameHonor: honorific(name),
+    nameBare: bareName(name),
+    recipientHonor: honorific(recipient),
+    iGa: iGa(name),
+  };
+  const title = (pack.title || []).map((s) => fillTemplate(s, ctx));
+  const sub = (pack.sub || []).map((s) => fillTemplate(s, ctx));
+  const accents = {};
+  if (pack.accents) {
+    for (const [k, v] of Object.entries(pack.accents)) {
+      accents[fillTemplate(k, ctx)] = v;
+    }
+  }
+  return { title, sub, accents };
+}
+
+/** compose.js가 쓰는 필드로 맞춥니다. src는 배경 경로입니다. */
+export function normalizeCard(raw) {
+  return {
+    ...raw,
+    src: raw.bg || raw.src,
+    thumb: raw.thumb || raw.bg || raw.src,
+    copy({ name, recipient }) {
+      return applyPhrase(raw, { name, recipient });
+    },
+  };
+}
+
+export function latestDate(cards) {
+  return cards.reduce((max, c) => (!max || c.date > max ? c.date : max), "");
+}
+
+export function groupByDate(cards) {
+  const map = new Map();
+  for (const c of cards) {
+    if (!map.has(c.date)) map.set(c.date, []);
+    map.get(c.date).push(c);
+  }
+  const dates = [...map.keys()].sort((a, b) => (a < b ? 1 : a > b ? -1 : 0));
+  return dates.map((date) => ({ date, cards: map.get(date) }));
+}
+
+export function cardsOnDate(cards, date) {
+  return cards.filter((c) => c.date === date);
+}
+
+export function cardById(cards, id) {
+  return cards.find((c) => c.id === id);
+}
+
+export async function loadManifest(url = "cards/manifest.json") {
+  const res = await fetch(url, { cache: "no-cache" });
+  if (!res.ok) throw new Error("카드 목록을 불러오지 못했습니다.");
+  const data = await res.json();
+  const cards = (data.cards || []).map(normalizeCard);
+  if (!cards.length) throw new Error("카드가 없습니다.");
+  return { version: data.version, cards };
 }

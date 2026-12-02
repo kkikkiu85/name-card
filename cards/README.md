@@ -1,0 +1,18 @@
+# 카드 목록 (manifest.json)
+
+페이지는 이 목록만 읽습니다. 날짜는 한국 시간 기준 `YYYY-MM-DD`입니다.
+
+| 필드 | 뜻 |
+|---|---|
+| id | 고유 이름. 주소 `?card=id` 에 씁니다. |
+| date | 글 날짜 |
+| slot | `07`(아침), `20`(밤), 또는 첫 공개 세트처럼 `open` |
+| postTitle | 블로그 글 제목 |
+| postUrl | 네이버 글 주소 (없으면 빈 문자열) |
+| label | 화면에 보이는 장소 이름 |
+| bg, thumb | 글자 없는 배경·작은 그림 (webp) |
+| layout | 글자 자리 프리셋 |
+| tone | `light`(흰 글씨) / `dark`(먹색 글씨) |
+| phrase.solo / phrase.to | 이름만 / 받는 분이 있을 때. `{nameHonor}` `{nameBare}` `{recipientHonor}` `{iGa}` 치환 |
+
+새 글을 올린 뒤에는 `tools/add_cards.py`로 배경을 넣고 manifest를 고칩니다.
