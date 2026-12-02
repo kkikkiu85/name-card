@@ -332,8 +332,8 @@ function layoutElements(card, copy, chip, probe) {
   const titleFill = card.titleFill || fill;
   const subFill = card.subFill || fill;
   const chipFill = card.chipFill || fill;
-  const title = copy.title || [];
-  const subs = copy.sub || [];
+  const title = (copy.title || []).map((s) => String(s).trim()).filter(Boolean);
+  const subs = (copy.sub || []).map((s) => String(s).trim()).filter(Boolean);
   const accents = copy.accents || null;
   const tfam = card.titleFamily || "nanum";
   const twt = card.titleWeight || (tfam === "nanum" ? "EB" : "R");

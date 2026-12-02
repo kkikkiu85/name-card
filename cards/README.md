@@ -13,6 +13,6 @@
 | bg, thumb | 글자 없는 배경·작은 그림 (webp) |
 | layout | 글자 자리 프리셋 |
 | tone | `light`(흰 글씨) / `dark`(먹색 글씨) |
-| phrase.solo / phrase.to | 이름만 / 받는 분이 있을 때. `{nameHonor}` `{nameBare}` `{recipientHonor}` `{iGa}` 치환 |
+| phrase.solo / phrase.to / phrase.recipient / phrase.plain | 보내는 이만 / 둘 다 / 받는 분만 / 이름 없이. `{nameHonor}` `{nameBare}` `{recipientHonor}` `{iGa}` 치환. 빈 이름·남은 ‘올림/드림’ 줄은 페이지가 걷어냅니다. |
 
 새 글을 올린 뒤에는 `tools/add_cards.py`로 배경을 넣고 manifest를 고칩니다.

@@ -46,10 +46,14 @@ SLOT_DEFAULT_LAYOUTS = [
 DEFAULT_PHRASE_07 = {
     "solo": {"title": ["{nameHonor},"], "sub": ["좋은 아침입니다", "오늘도 따뜻하게 지내세요"]},
     "to": {"title": ["{recipientHonor}께"], "sub": ["{nameBare}{iGa} 전하는 아침 인사", "오늘도 평안하세요"]},
+    "recipient": {"title": ["{recipientHonor},"], "sub": ["좋은 아침입니다", "오늘도 따뜻하게 지내세요"]},
+    "plain": {"title": ["좋은 아침입니다"], "sub": ["오늘도 따뜻하게 지내세요"]},
 }
 DEFAULT_PHRASE_20 = {
     "solo": {"title": ["평안한 밤"], "sub": ["{nameHonor}, 편히 쉬세요", "따뜻한 밤 되세요"]},
     "to": {"title": ["평안한 밤"], "sub": ["{recipientHonor}께 전하는 밤 인사", "{nameBare} 올림"]},
+    "recipient": {"title": ["평안한 밤"], "sub": ["{recipientHonor}, 편히 쉬세요", "따뜻한 밤 되세요"]},
+    "plain": {"title": ["평안한 밤"], "sub": ["편히 쉬세요", "따뜻한 밤 되세요"]},
 }
 
 
