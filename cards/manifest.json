@@ -1009,6 +1009,440 @@
           }
         }
       }
+    },
+    {
+      "id": "2026-12-03-07-소나무-능선-해돋이",
+      "date": "2026-12-03",
+      "slot": "07",
+      "postTitle": "내 이름 넣은 안부글 쓰기, 12월 3일 목요일 아침인사",
+      "postUrl": "",
+      "label": "소나무 능선 해돋이",
+      "bg": "assets/backgrounds/2026-12-03-07-소나무-능선-해돋이.webp",
+      "thumb": "assets/thumbs/2026-12-03-07-소나무-능선-해돋이.webp",
+      "layout": "top-center",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "dark",
+      "message": "좋은 아침이에요\n오늘도 따뜻하게 보내세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-03-07-서리-낀-강가-갈대",
+      "date": "2026-12-03",
+      "slot": "07",
+      "postTitle": "내 이름 넣은 안부글 쓰기, 12월 3일 목요일 아침인사",
+      "postUrl": "",
+      "label": "서리 낀 강가 갈대",
+      "bg": "assets/backgrounds/2026-12-03-07-서리-낀-강가-갈대.webp",
+      "thumb": "assets/thumbs/2026-12-03-07-서리-낀-강가-갈대.webp",
+      "layout": "top-left",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "dark",
+      "message": "서리 내린 아침,\n마음은 포근하게",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-03-07-얼어붙은-저수지",
+      "date": "2026-12-03",
+      "slot": "07",
+      "postTitle": "내 이름 넣은 안부글 쓰기, 12월 3일 목요일 아침인사",
+      "postUrl": "",
+      "label": "얼어붙은 저수지",
+      "bg": "assets/backgrounds/2026-12-03-07-얼어붙은-저수지.webp",
+      "thumb": "assets/thumbs/2026-12-03-07-얼어붙은-저수지.webp",
+      "layout": "vertical-right",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        44,
+        40,
+        38
+      ],
+      "footerTone": "dark",
+      "message": "고요한 목요일\n천천히 시작해요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-03-07-눈-덮인-한옥-기와",
+      "date": "2026-12-03",
+      "slot": "07",
+      "postTitle": "내 이름 넣은 안부글 쓰기, 12월 3일 목요일 아침인사",
+      "postUrl": "",
+      "label": "눈 덮인 한옥 기와",
+      "bg": "assets/backgrounds/2026-12-03-07-눈-덮인-한옥-기와.webp",
+      "thumb": "assets/thumbs/2026-12-03-07-눈-덮인-한옥-기와.webp",
+      "layout": "stagger-left",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        44,
+        40,
+        38
+      ],
+      "footerTone": "dark",
+      "message": "눈 소식보다\n반가운 안부 전해요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-03-07-설경-숲길",
+      "date": "2026-12-03",
+      "slot": "07",
+      "postTitle": "내 이름 넣은 안부글 쓰기, 12월 3일 목요일 아침인사",
+      "postUrl": "",
+      "label": "설경 숲길",
+      "bg": "assets/backgrounds/2026-12-03-07-설경-숲길.webp",
+      "thumb": "assets/thumbs/2026-12-03-07-설경-숲길.webp",
+      "layout": "vertical-left",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "dark",
+      "message": "하얀 길처럼\n걸음마다 좋은 일 가득하길",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-03-07-눈-덮인-돌담길",
+      "date": "2026-12-03",
+      "slot": "07",
+      "postTitle": "내 이름 넣은 안부글 쓰기, 12월 3일 목요일 아침인사",
+      "postUrl": "",
+      "label": "눈 덮인 돌담길",
+      "bg": "assets/backgrounds/2026-12-03-07-눈-덮인-돌담길.webp",
+      "thumb": "assets/thumbs/2026-12-03-07-눈-덮인-돌담길.webp",
+      "layout": "mid-band",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        44,
+        40,
+        38
+      ],
+      "footerTone": "dark",
+      "message": "돌담길 따라\n오늘도 웃는 일 많기를",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-03-07-첫눈-내린-고궁-담장",
+      "date": "2026-12-03",
+      "slot": "07",
+      "postTitle": "내 이름 넣은 안부글 쓰기, 12월 3일 목요일 아침인사",
+      "postUrl": "",
+      "label": "첫눈 내린 고궁 담장",
+      "bg": "assets/backgrounds/2026-12-03-07-첫눈-내린-고궁-담장.webp",
+      "thumb": "assets/thumbs/2026-12-03-07-첫눈-내린-고궁-담장.webp",
+      "layout": "split-tl-br",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        44,
+        40,
+        38
+      ],
+      "footerTone": "dark",
+      "message": "첫눈처럼\n설레는 하루 보내세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
+          ]
+        }
+      }
     }
   ]
 }
