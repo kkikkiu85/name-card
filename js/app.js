@@ -37,7 +37,6 @@ const state = {
   featuredDate: null,
   archiveShown: 1,
   message: "",
-  editing: false,
 };
 
 const toastEl = $("toast");
@@ -80,24 +79,19 @@ function setStep(step) {
     li.classList.toggle("is-current", order[i] === step);
     li.classList.toggle("is-done", order.indexOf(step) > i);
   });
-  document.body.classList.remove("step-pick", "step-preview");
+  document.body.classList.remove("step-pick", "step-preview", "is-typing");
   document.body.classList.add(`step-${step}`);
+  $("share-bar").hidden = step !== "preview";
   window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+}
+
+function setShareEnabled(on) {
+  $("share-btn").disabled = !on;
+  $("share-btn-bar").disabled = !on;
 }
 
 function downloadName() {
   return state.name || state.recipient || "안부";
-}
-
-function setEditing(on) {
-  state.editing = Boolean(on);
-  $("edit-panel").hidden = !state.editing;
-  $("edit-open-wrap").hidden = state.editing;
-  if (state.editing) {
-    $("edit-panel").scrollIntoView({ block: "nearest", behavior: "smooth" });
-  } else {
-    window.scrollTo({ top: 0, behavior: "smooth" in window ? "smooth" : "auto" });
-  }
 }
 
 function currentCard() {
@@ -283,7 +277,6 @@ function openPreview(id, replace = true) {
   state.message = defaultMessage(card);
   $("message-input").value = state.message;
   readEdits();
-  setEditing(false);
   setStep("preview");
   drawPreview();
 }
@@ -297,7 +290,7 @@ async function drawPreview() {
   status.classList.remove("is-error");
   $("save-png").disabled = true;
   $("save-mms").disabled = true;
-  $("share-btn").disabled = true;
+  setShareEnabled(false);
   try {
     const canvas = $("preview-canvas");
     await composeCard(card, {
@@ -311,7 +304,7 @@ async function drawPreview() {
     status.textContent = "";
     $("save-png").disabled = false;
     $("save-mms").disabled = false;
-    $("share-btn").disabled = false;
+    setShareEnabled(true);
   } catch (err) {
     if (gen !== previewGen) return;
     console.error(err);
@@ -372,8 +365,7 @@ async function onSaveMms() {
 
 async function onShare() {
   if (!state.canvas) return;
-  const btn = $("share-btn");
-  btn.disabled = true;
+  setShareEnabled(false);
   const status = $("preview-status");
   try {
     const blob = await exportPng(state.canvas);
@@ -396,9 +388,9 @@ async function onShare() {
   } catch (err) {
     if (err && err.name === "AbortError") return;
     console.error(err);
-    toast("보내기에 실패했습니다. 저장하기를 눌러 사진을 받아 주세요.");
+    toast("보내기에 실패했습니다. 사진으로 저장을 눌러 사진을 받아 주세요.");
   } finally {
-    btn.disabled = false;
+    setShareEnabled(true);
   }
 }
 
@@ -415,21 +407,58 @@ function ensureCardVisible(cards, featured, found) {
   if (idx >= 0) state.archiveShown = Math.max(state.archiveShown, idx + 1);
 }
 
+function setTyping(on) {
+  document.body.classList.toggle("is-typing", Boolean(on) && state.step === "preview");
+}
+
 async function boot() {
   $("date-chip-live").textContent = `카드에 들어가는 날짜는 오늘(${seoulDateChip()})입니다.`;
   $("preview-back").addEventListener("click", backToPick);
-  $("edit-open").addEventListener("click", () => setEditing(true));
-  $("edit-done").addEventListener("click", () => {
-    readEdits();
-    setEditing(false);
-  });
   $("message-reset").addEventListener("click", resetMessage);
   $("name-input").addEventListener("input", schedulePreview);
   $("recipient-input").addEventListener("input", schedulePreview);
   $("message-input").addEventListener("input", schedulePreview);
+  ["recipient-input", "name-input", "message-input"].forEach((id) => {
+    $(id).addEventListener("focus", () => {
+      setTyping(true);
+            const jump = "instant" in document.documentElement.style ? "instant" : "auto";
+      const keepPreviewAndField = () => {
+        const field = $(id).getBoundingClientRect();
+        const bar = $("share-bar").getBoundingClientRect();
+        const preview = document.querySelector(".preview-frame");
+        const pre = preview ? preview.getBoundingClientRect() : null;
+        const gap = 8;
+        const preferPreview = id !== "message-input";
+        if (preferPreview && pre) {
+          const y = window.scrollY + pre.top;
+          if (Math.abs(pre.top) > 2) {
+            window.scrollTo({ top: Math.max(0, y), behavior: jump });
+          }
+          return;
+        }
+        if (field.bottom > bar.top - gap) {
+          window.scrollBy({ top: field.bottom - (bar.top - gap), behavior: jump });
+        }
+      };
+      requestAnimationFrame(() => {
+        keepPreviewAndField();
+        requestAnimationFrame(keepPreviewAndField);
+      });
+      setTimeout(keepPreviewAndField, 60);
+      setTimeout(keepPreviewAndField, 180);
+    });
+    $(id).addEventListener("blur", () => {
+      setTimeout(() => {
+        const a = document.activeElement;
+        if (a && (a.id === "recipient-input" || a.id === "name-input" || a.id === "message-input")) return;
+        setTyping(false);
+      }, 80);
+    });
+  });
   $("save-png").addEventListener("click", onSavePng);
   $("save-mms").addEventListener("click", onSaveMms);
   $("share-btn").addEventListener("click", onShare);
+  $("share-btn-bar").addEventListener("click", onShare);
   $("more-past").addEventListener("click", () => {
     state.archiveShown += PAST_PAGE;
     renderPick();
@@ -503,7 +532,6 @@ async function boot() {
     defaultMessage,
     MESSAGE_MAX,
     state,
-    setEditing,
     drawPreview,
     setStep,
     openPreview,
