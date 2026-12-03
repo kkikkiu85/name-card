@@ -1443,6 +1443,321 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-03-20-달빛-눈-마을",
+      "date": "2026-12-03",
+      "slot": "20",
+      "postTitle": "목요일 밤 인사말, 내일 아침 5~8도 뚝 부모님께 🌙",
+      "postUrl": "",
+      "label": "달빛 눈 마을",
+      "bg": "assets/backgrounds/2026-12-03-20-달빛-눈-마을.webp",
+      "thumb": "assets/thumbs/2026-12-03-20-달빛-눈-마을.webp",
+      "layout": "top-left",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "달빛 내린 마을처럼\n포근한 밤 되세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-03-20-눈-내리는-정류장",
+      "date": "2026-12-03",
+      "slot": "20",
+      "postTitle": "목요일 밤 인사말, 내일 아침 5~8도 뚝 부모님께 🌙",
+      "postUrl": "",
+      "label": "눈 내리는 정류장",
+      "bg": "assets/backgrounds/2026-12-03-20-눈-내리는-정류장.webp",
+      "thumb": "assets/thumbs/2026-12-03-20-눈-내리는-정류장.webp",
+      "layout": "stagger-right",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "내일 아침은 쌀쌀해요\n따뜻하게 입고 나가세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-03-20-산사-처마-풍경",
+      "date": "2026-12-03",
+      "slot": "20",
+      "postTitle": "목요일 밤 인사말, 내일 아침 5~8도 뚝 부모님께 🌙",
+      "postUrl": "",
+      "label": "산사 처마 풍경",
+      "bg": "assets/backgrounds/2026-12-03-20-산사-처마-풍경.webp",
+      "thumb": "assets/thumbs/2026-12-03-20-산사-처마-풍경.webp",
+      "layout": "vertical-left",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "풍경 소리처럼\n고요하게 푹 쉬세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-03-20-별빛-장독대",
+      "date": "2026-12-03",
+      "slot": "20",
+      "postTitle": "목요일 밤 인사말, 내일 아침 5~8도 뚝 부모님께 🌙",
+      "postUrl": "",
+      "label": "별빛 장독대",
+      "bg": "assets/backgrounds/2026-12-03-20-별빛-장독대.webp",
+      "thumb": "assets/thumbs/2026-12-03-20-별빛-장독대.webp",
+      "layout": "vertical-right",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "별빛 아래\n좋은 꿈 꾸세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-03-20-서해-갯벌-노을",
+      "date": "2026-12-03",
+      "slot": "20",
+      "postTitle": "목요일 밤 인사말, 내일 아침 5~8도 뚝 부모님께 🌙",
+      "postUrl": "",
+      "label": "서해 갯벌 노을",
+      "bg": "assets/backgrounds/2026-12-03-20-서해-갯벌-노을.webp",
+      "thumb": "assets/thumbs/2026-12-03-20-서해-갯벌-노을.webp",
+      "layout": "top-center",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        44,
+        40,
+        38
+      ],
+      "footerTone": "light",
+      "message": "노을처럼 고운 저녁\n오늘도 수고했어요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
     }
   ]
 }
