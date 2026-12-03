@@ -25,6 +25,13 @@ import {
   loadImage,
   seoulDateChip,
 } from "./compose.js";
+import {
+  countPress,
+  getCount,
+  seoulYmd,
+  dayKeys,
+  safeCardId,
+} from "./usage.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -56,7 +63,7 @@ function toast(msg) {
 
 function query() {
   const q = new URLSearchParams(location.search);
-  return { date: q.get("d") || "", card: q.get("card") || "" };
+  return { date: q.get("d") || "", card: q.get("card") || "", stats: q.get("stats") === "1" };
 }
 
 function setQuery(next, replace = true) {
@@ -74,16 +81,70 @@ function setStep(step) {
   state.step = step;
   $("step-pick").hidden = step !== "pick";
   $("step-preview").hidden = step !== "preview";
+  if ($("step-stats")) $("step-stats").hidden = step !== "stats";
   const items = document.querySelectorAll(".steps li");
   const order = ["pick", "preview"];
   items.forEach((li, i) => {
     li.classList.toggle("is-current", order[i] === step);
     li.classList.toggle("is-done", order.indexOf(step) > i);
   });
-  document.body.classList.remove("step-pick", "step-preview", "is-typing");
+  document.body.classList.remove("step-pick", "step-preview", "step-stats", "is-typing");
   document.body.classList.add(`step-${step}`);
   $("share-bar").hidden = step !== "preview";
   window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+}
+
+function numOrDash(n) {
+  return n == null ? "—" : `${n}회`;
+}
+
+async function renderStats() {
+  const box = $("stats-body");
+  if (!box) return;
+  const today = seoulYmd();
+  const days = dayKeys(7);
+  const [sendTotal, saveTotal, sendToday, saveToday] = await Promise.all([
+    getCount("send-total"),
+    getCount("save-total"),
+    getCount(`send-${today}`),
+    getCount(`save-${today}`),
+  ]);
+  const dayRows = [];
+  for (const d of days) {
+    const [s, v] = await Promise.all([getCount(`send-${d}`), getCount(`save-${d}`)]);
+    dayRows.push({ d, s, v });
+  }
+  const parts = [];
+  parts.push(`<p class="stats-kicker">오늘 (${today}, 한국 시간)</p>`);
+  parts.push(`<p>보내기 ${numOrDash(sendToday)} · 저장 ${numOrDash(saveToday)}</p>`);
+  parts.push(`<p class="stats-kicker">처음부터 지금까지</p>`);
+  parts.push(`<p>보내기 ${numOrDash(sendTotal)} · 저장 ${numOrDash(saveTotal)}</p>`);
+  parts.push(`<p class="stats-kicker">최근 7일</p>`);
+  parts.push("<table><thead><tr><th>날짜</th><th class='num'>보내기</th><th class='num'>저장</th></tr></thead><tbody>");
+  for (const row of dayRows) {
+    parts.push(`<tr><td>${row.d}</td><td class="num">${numOrDash(row.s)}</td><td class="num">${numOrDash(row.v)}</td></tr>`);
+  }
+  parts.push("</tbody></table>");
+
+  const cards = state.cards || [];
+  const cardRows = [];
+  for (const card of cards) {
+    const id = safeCardId(card.id);
+    if (!id) continue;
+    const [s, v] = await Promise.all([getCount(`send-card-${id}`), getCount(`save-card-${id}`)]);
+    if ((s || 0) > 0 || (v || 0) > 0) {
+      cardRows.push({ id, label: card.label || id, s, v });
+    }
+  }
+  if (cardRows.length) {
+    parts.push(`<p class="stats-kicker">카드별</p>`);
+    parts.push("<table><thead><tr><th>카드</th><th class='num'>보내기</th><th class='num'>저장</th></tr></thead><tbody>");
+    for (const row of cardRows) {
+      parts.push(`<tr><td>${row.label}</td><td class="num">${numOrDash(row.s)}</td><td class="num">${numOrDash(row.v)}</td></tr>`);
+    }
+    parts.push("</tbody></table>");
+  }
+  box.innerHTML = parts.join("");
 }
 
 function setShareEnabled(on) {
@@ -333,6 +394,7 @@ function downloadBlob(blob, name) {
 
 async function onSavePng() {
   if (!state.canvas) return;
+  countPress("save", state.cardId);
   const btn = $("save-png");
   btn.disabled = true;
   try {
@@ -349,6 +411,7 @@ async function onSavePng() {
 
 async function onSaveMms() {
   if (!state.canvas) return;
+  countPress("save", state.cardId);
   const btn = $("save-mms");
   btn.disabled = true;
   try {
@@ -366,6 +429,7 @@ async function onSaveMms() {
 
 async function onShare() {
   if (!state.canvas) return;
+  countPress("send", state.cardId);
   setShareEnabled(false);
   const status = $("preview-status");
   try {
@@ -484,7 +548,12 @@ async function boot() {
       state.featuredDate = today;
     }
 
-    if (q.card) {
+    if (q.stats) {
+      $("boot-status").hidden = true;
+      $("pick-panels").hidden = true;
+      setStep("stats");
+      renderStats();
+    } else if (q.card) {
       const found = cardById(cards, q.card);
       if (found) {
         if (!q.date) state.featuredDate = found.date;
@@ -494,12 +563,13 @@ async function boot() {
       } else {
         renderPick();
       }
+      $("boot-status").hidden = true;
+      $("pick-panels").hidden = false;
     } else {
       renderPick();
+      $("boot-status").hidden = true;
+      $("pick-panels").hidden = false;
     }
-
-    $("boot-status").hidden = true;
-    $("pick-panels").hidden = false;
   } catch (err) {
     console.error(err);
     $("boot-status").textContent = "카드 목록을 불러오지 못했습니다. 페이지를 다시 열어 주세요.";
@@ -507,6 +577,11 @@ async function boot() {
 
   window.addEventListener("popstate", () => {
     const q = query();
+    if (q.stats) {
+      setStep("stats");
+      renderStats();
+      return;
+    }
     if (q.date && cardsOnDate(state.cards, q.date).length) state.featuredDate = q.date;
     else state.featuredDate = latestDate(state.cards);
     if (q.card && cardById(state.cards, q.card)) {
@@ -525,6 +600,9 @@ async function boot() {
     get CARDS() { return state.cards; },
     composeCard,
     planCard,
+    countPress,
+    getCount,
+    seoulYmd,
     exportPng,
     exportMms,
     fileName,

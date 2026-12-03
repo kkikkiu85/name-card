@@ -577,10 +577,10 @@ function layoutElements(card, copy, chip, probe) {
     return CANVAS_W / 2 - tw / 2 - pad;
   };
 
-  const putGroup = (align, yTop) => {
+  const putGroup = (align, yTop, list = items) => {
     let cur = yTop;
     let ux0 = 1e9, uy0 = yTop, ux1 = -1e9, uy1 = yTop;
-    for (const it of items) {
+    for (const it of list) {
       const img = renderLines(it.lines, it.font, it.size, it.fill || fill, align, it.gap, it.shadow, halo, accents, it.stroke, it.offsets);
       img.text = it.lines;
       const x = xpos(align, img.width, img.pad);
@@ -648,6 +648,28 @@ function layoutElements(card, copy, chip, probe) {
     let y = card.y != null ? Math.round(CANVAS_H * Number(card.y)) : (CANVAS_H - bh) / 2 - 20;
     if (y + bh > FOOTER_Y) y = Math.max(90, FOOTER_Y - bh);
     const box = putGroup("left", y);
+    return { els, box, scrim: "soft", reading };
+  }
+
+  if (lay === "split-tl-br") {
+    const top = items.filter((it) => it.name === "chip" || it.name === "title");
+    const bot = items.filter((it) => it.name === "sub" || it.name === "sign");
+    const topH = top.length ? itemsBlockH(top) : 0;
+    const botH = bot.length ? itemsBlockH(bot) : 0;
+    let topY = 120;
+    let botY = FOOTER_Y - botH;
+    if (bot.length && botY < topY + topH + 36) botY = topY + topH + 36;
+    if (bot.length && botY + botH > FOOTER_Y) {
+      botY = Math.max(90, FOOTER_Y - botH);
+    }
+    const box1 = top.length ? putGroup("left", topY, top) : [SIDE, topY, SIDE, topY];
+    const box2 = bot.length ? putGroup("right", botY, bot) : box1;
+    const box = [
+      Math.min(box1[0], box2[0]),
+      Math.min(box1[1], box2[1]),
+      Math.max(box1[2], box2[2]),
+      Math.max(box1[3], box2[3]),
+    ];
     return { els, box, scrim: "soft", reading };
   }
 

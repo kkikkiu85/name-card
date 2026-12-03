@@ -337,20 +337,24 @@ body.step-preview .lead { display: none; }
 body.step-preview {
   padding-bottom: calc(88px + var(--safe-b));
 }
-body.step-preview .wrap { padding-top: calc(10px + var(--safe-t)); }
+body.step-preview .wrap { padding-top: calc(8px + var(--safe-t)); }
 body.step-preview .eyebrow { display: none; }
-body.step-preview header h1 { font-size: 1.28rem; margin-bottom: 4px; }
-body.step-preview .steps { margin: 0 0 10px; }
-body.step-preview .preview-note { margin: 0 0 4px; }
+body.step-preview header h1 { font-size: 1.22rem; margin-bottom: 2px; }
+body.step-preview .steps { margin: 0 0 6px; }
+body.step-preview .preview-note { margin: 0 0 2px; }
 body.step-preview #date-chip-live { display: none; }
 body.step-preview .site-footer { margin-bottom: 12px; }
 body.step-preview .preview-frame {
-  width: 58%;
-  max-width: 240px;
-  margin: 4px auto 10px;
-  padding: 6px;
+  width: 50%;
+  max-width: 200px;
+  margin: 2px auto 8px;
+  padding: 5px;
   border-radius: 14px;
 }
+body.step-preview .name-prompt { margin: 2px 0 2px; }
+body.step-preview .edit-lead { margin: 0 0 8px; }
+body.step-preview .privacy-note { margin: 0 0 10px; }
+body.step-preview .field { margin-bottom: 10px; }
 body.step-preview.is-typing header,
 body.step-preview.is-typing .steps,
 body.step-preview.is-typing #chosen-label,
@@ -371,10 +375,49 @@ body.step-preview.is-typing .field { margin-bottom: 10px; }
   color: var(--ink);
 }
 .edit-lead {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   color: var(--ink);
   font-size: 1.12rem;
   text-align: center;
+}
+.privacy-note {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  background: #efe6d6;
+  border-radius: 12px;
+  color: var(--ink);
+  font-family: var(--font-b);
+  font-size: 1.15rem; /* ~21px */
+  line-height: 1.5;
+  text-align: center;
+}
+body.step-preview.is-typing .privacy-note {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  font-size: 1.12rem;
+}
+.stats-body {
+  margin: 0 0 18px;
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+.stats-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 16px;
+}
+.stats-body th, .stats-body td {
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.12rem;
+}
+.stats-body th { color: var(--muted); font-weight: 400; }
+.stats-body td.num { text-align: right; font-family: var(--font-b); }
+.stats-kicker {
+  margin: 16px 0 6px;
+  font-family: var(--font-b);
+  font-size: 1.2rem;
 }
 .pick-prompt {
   margin: 0 0 14px;
