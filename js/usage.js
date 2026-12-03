@@ -67,26 +67,34 @@ export function countPress(action, cardId = "") {
 export async function getCount(key) {
   const url = usageKeyUrl("get", key);
   if (!url) return 0;
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), 4000);
-  try {
-    const res = await fetch(url, {
-      method: "GET",
-      mode: "cors",
-      credentials: "omit",
-      cache: "no-store",
-      signal: ctrl.signal,
-    });
-    if (res.status === 404) return 0;
-    if (!res.ok) return null;
-    const data = await res.json();
-    const n = Number(data && data.value);
-    return Number.isFinite(n) ? n : 0;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(t);
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 4000);
+    try {
+      const res = await fetch(url, {
+        method: "GET",
+        mode: "cors",
+        credentials: "omit",
+        cache: "no-store",
+        signal: ctrl.signal,
+      });
+      if (res.status === 404) return 0;
+      if (res.status === 429) {
+        await new Promise((r) => setTimeout(r, 3000 + attempt * 1000));
+        continue;
+      }
+      if (!res.ok) return null;
+      const data = await res.json();
+      const n = Number(data && data.value);
+      return Number.isFinite(n) ? n : 0;
+    } catch {
+      if (attempt < 3) continue;
+      return null;
+    } finally {
+      clearTimeout(t);
+    }
   }
+  return null;
 }
 
 export function dayKeys(days = 7) {

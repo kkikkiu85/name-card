@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -35,17 +36,22 @@ def ymd(d: datetime) -> str:
 def get_count(key: str) -> int | None:
     url = f"{HOST}/get/{NS}/{key}"
     req = urllib.request.Request(url, method="GET", headers={"Accept": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=6) as res:
-            data = json.loads(res.read().decode("utf-8"))
-            n = data.get("value")
-            return int(n) if isinstance(n, (int, float)) else 0
-    except urllib.error.HTTPError as err:
-        if err.code == 404:
-            return 0
-        return None
-    except Exception:
-        return None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=6) as res:
+                data = json.loads(res.read().decode("utf-8"))
+                n = data.get("value")
+                return int(n) if isinstance(n, (int, float)) else 0
+        except urllib.error.HTTPError as err:
+            if err.code == 404:
+                return 0
+            if err.code == 429 and attempt < 3:
+                time.sleep(3 + attempt)
+                continue
+            return None
+        except Exception:
+            return None
+    return None
 
 
 def fmt(n: int | None) -> str:

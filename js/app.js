@@ -128,9 +128,11 @@ async function renderStats() {
 
   const cards = state.cards || [];
   const cardRows = [];
-  for (const card of cards) {
+  for (let i = 0; i < cards.length; i++) {
+    const card = cards[i];
     const id = safeCardId(card.id);
     if (!id) continue;
+    if (i > 0 && i % 8 === 0) await new Promise((r) => setTimeout(r, 1200));
     const [s, v] = await Promise.all([getCount(`send-card-${id}`), getCount(`save-card-${id}`)]);
     if ((s || 0) > 0 || (v || 0) > 0) {
       cardRows.push({ id, label: card.label || id, s, v });
