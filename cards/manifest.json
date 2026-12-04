@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "cards": [
     {
       "id": "morning-mist",
@@ -2505,6 +2505,378 @@
           "sub": [
             "편히 쉬세요",
             "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-05-07-겹겹-산능선-해돋이",
+      "date": "2026-12-05",
+      "slot": "07",
+      "postTitle": "비 오는 토요일 아침, 고마운 분께 보내는 12월 5일 아침인사 ☔",
+      "postUrl": "",
+      "label": "겹겹 산능선 해돋이",
+      "bg": "assets/backgrounds/2026-12-05-07-겹겹-산능선-해돋이.webp",
+      "thumb": "assets/thumbs/2026-12-05-07-겹겹-산능선-해돋이.webp",
+      "layout": "bottom-center",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "dark",
+      "message": "비 오는 토요일 아침\n우산 꼭 챙기세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-05-07-눈-덮인-산사와-석탑",
+      "date": "2026-12-05",
+      "slot": "07",
+      "postTitle": "비 오는 토요일 아침, 고마운 분께 보내는 12월 5일 아침인사 ☔",
+      "postUrl": "",
+      "label": "눈 덮인 산사와 석탑",
+      "bg": "assets/backgrounds/2026-12-05-07-눈-덮인-산사와-석탑.webp",
+      "thumb": "assets/thumbs/2026-12-05-07-눈-덮인-산사와-석탑.webp",
+      "layout": "mid-left",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        44,
+        40,
+        38
+      ],
+      "footerTone": "dark",
+      "message": "늘 고마운 마음 전해요\n빗길 조심히 다니세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-05-07-눈-맞은-동백-한-송이",
+      "date": "2026-12-05",
+      "slot": "07",
+      "postTitle": "비 오는 토요일 아침, 고마운 분께 보내는 12월 5일 아침인사 ☔",
+      "postUrl": "",
+      "label": "눈 맞은 동백 한 송이",
+      "bg": "assets/backgrounds/2026-12-05-07-눈-맞은-동백-한-송이.webp",
+      "thumb": "assets/thumbs/2026-12-05-07-눈-맞은-동백-한-송이.webp",
+      "layout": "vertical-right",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        44,
+        40,
+        38
+      ],
+      "footerTone": "dark",
+      "message": "고맙습니다\n따뜻한 차 한잔하세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-05-07-겨울-바닷가-갯바위-여명",
+      "date": "2026-12-05",
+      "slot": "07",
+      "postTitle": "비 오는 토요일 아침, 고마운 분께 보내는 12월 5일 아침인사 ☔",
+      "postUrl": "",
+      "label": "겨울 바닷가 갯바위 여명",
+      "bg": "assets/backgrounds/2026-12-05-07-겨울-바닷가-갯바위-여명.webp",
+      "thumb": "assets/thumbs/2026-12-05-07-겨울-바닷가-갯바위-여명.webp",
+      "layout": "lower-third-left",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "dark",
+      "message": "비 오는 주말도\n포근하게 보내세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-05-07-눈-내린-들녘-감나무",
+      "date": "2026-12-05",
+      "slot": "07",
+      "postTitle": "비 오는 토요일 아침, 고마운 분께 보내는 12월 5일 아침인사 ☔",
+      "postUrl": "",
+      "label": "눈 내린 들녘 감나무",
+      "bg": "assets/backgrounds/2026-12-05-07-눈-내린-들녘-감나무.webp",
+      "thumb": "assets/thumbs/2026-12-05-07-눈-내린-들녘-감나무.webp",
+      "layout": "top-left",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        44,
+        40,
+        38
+      ],
+      "footerTone": "dark",
+      "message": "덕분에 든든했어요\n오늘도 평안하세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-05-07-푸른-새벽-한옥마을",
+      "date": "2026-12-05",
+      "slot": "07",
+      "postTitle": "비 오는 토요일 아침, 고마운 분께 보내는 12월 5일 아침인사 ☔",
+      "postUrl": "",
+      "label": "푸른 새벽 한옥마을",
+      "bg": "assets/backgrounds/2026-12-05-07-푸른-새벽-한옥마을.webp",
+      "thumb": "assets/thumbs/2026-12-05-07-푸른-새벽-한옥마을.webp",
+      "layout": "top-center",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "dark",
+      "message": "따뜻한 주말 보내세요\n감기 조심하시고요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
           ]
         }
       }
