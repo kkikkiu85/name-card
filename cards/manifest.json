@@ -2880,6 +2880,384 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-05-20-억새-능선-해질녘",
+      "date": "2026-12-05",
+      "slot": "20",
+      "postTitle": "토요일 저녁 인사말, 언니 동생에게 보내는 밤 편지 ✉️",
+      "postUrl": "",
+      "label": "억새 능선 해질녘",
+      "bg": "assets/backgrounds/2026-12-05-20-억새-능선-해질녘.webp",
+      "thumb": "assets/thumbs/2026-12-05-20-억새-능선-해질녘.webp",
+      "layout": "top-left",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        44,
+        40,
+        38
+      ],
+      "footerTone": "light",
+      "message": "한 주 잘 지냈지요?\n편안한 토요일 저녁 되세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-05-20-들판-두-그루-나무",
+      "date": "2026-12-05",
+      "slot": "20",
+      "postTitle": "토요일 저녁 인사말, 언니 동생에게 보내는 밤 편지 ✉️",
+      "postUrl": "",
+      "label": "들판 두 그루 나무",
+      "bg": "assets/backgrounds/2026-12-05-20-들판-두-그루-나무.webp",
+      "thumb": "assets/thumbs/2026-12-05-20-들판-두-그루-나무.webp",
+      "layout": "top-center",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "나란히 선 나무처럼\n늘 곁에 있어 고마워요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-05-20-시골집-불-켜진-창",
+      "date": "2026-12-05",
+      "slot": "20",
+      "postTitle": "토요일 저녁 인사말, 언니 동생에게 보내는 밤 편지 ✉️",
+      "postUrl": "",
+      "label": "시골집 불 켜진 창",
+      "bg": "assets/backgrounds/2026-12-05-20-시골집-불-켜진-창.webp",
+      "thumb": "assets/thumbs/2026-12-05-20-시골집-불-켜진-창.webp",
+      "layout": "stagger-right",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "저녁밥 따뜻하게 드시고\n푹 쉬세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-05-20-눈-골목-가로등",
+      "date": "2026-12-05",
+      "slot": "20",
+      "postTitle": "토요일 저녁 인사말, 언니 동생에게 보내는 밤 편지 ✉️",
+      "postUrl": "",
+      "label": "눈 골목 가로등",
+      "bg": "assets/backgrounds/2026-12-05-20-눈-골목-가로등.webp",
+      "thumb": "assets/thumbs/2026-12-05-20-눈-골목-가로등.webp",
+      "layout": "lower-third-left",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "눈 쌓인 골목 걷던 그때가\n생각나는 밤이에요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-05-20-산마을-굴뚝-연기",
+      "date": "2026-12-05",
+      "slot": "20",
+      "postTitle": "토요일 저녁 인사말, 언니 동생에게 보내는 밤 편지 ✉️",
+      "postUrl": "",
+      "label": "산마을 굴뚝 연기",
+      "bg": "assets/backgrounds/2026-12-05-20-산마을-굴뚝-연기.webp",
+      "thumb": "assets/thumbs/2026-12-05-20-산마을-굴뚝-연기.webp",
+      "layout": "top-center",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "굴뚝 연기처럼 포근한\n주말 밤 보내세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-05-20-달빛-겨울-호수",
+      "date": "2026-12-05",
+      "slot": "20",
+      "postTitle": "토요일 저녁 인사말, 언니 동생에게 보내는 밤 편지 ✉️",
+      "postUrl": "",
+      "label": "달빛 겨울 호수",
+      "bg": "assets/backgrounds/2026-12-05-20-달빛-겨울-호수.webp",
+      "thumb": "assets/thumbs/2026-12-05-20-달빛-겨울-호수.webp",
+      "layout": "bottom-center",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "달빛처럼 고요한 밤\n좋은 꿈 꾸세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
     }
   ]
 }
