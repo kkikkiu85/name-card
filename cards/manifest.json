@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "cards": [
     {
       "id": "morning-mist",
@@ -4080,6 +4080,440 @@
           "sub": [
             "편히 쉬세요",
             "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-07-07-갯벌서리새벽",
+      "date": "2026-12-07",
+      "slot": "07",
+      "postTitle": "대설 인사말 이미지, 월요일 아침 겨울 풍경 안부",
+      "postUrl": "",
+      "label": "갯벌서리새벽",
+      "bg": "assets/backgrounds/2026-12-07-07-갯벌서리새벽.webp",
+      "thumb": "assets/thumbs/2026-12-07-07-갯벌서리새벽.webp",
+      "layout": "top-center",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "dark",
+      "message": "오늘은 절기 대설이에요\n따뜻하게 시작하세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-07-07-눈언덕목장",
+      "date": "2026-12-07",
+      "slot": "07",
+      "postTitle": "대설 인사말 이미지, 월요일 아침 겨울 풍경 안부",
+      "postUrl": "",
+      "label": "눈언덕목장",
+      "bg": "assets/backgrounds/2026-12-07-07-눈언덕목장.webp",
+      "thumb": "assets/thumbs/2026-12-07-07-눈언덕목장.webp",
+      "layout": "top-left",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        44,
+        40,
+        38
+      ],
+      "footerTone": "dark",
+      "message": "포근한 한 주 되시고\n월요일 아침 반가워요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-07-07-자작나무숲햇살",
+      "date": "2026-12-07",
+      "slot": "07",
+      "postTitle": "대설 인사말 이미지, 월요일 아침 겨울 풍경 안부",
+      "postUrl": "",
+      "label": "자작나무숲햇살",
+      "bg": "assets/backgrounds/2026-12-07-07-자작나무숲햇살.webp",
+      "thumb": "assets/thumbs/2026-12-07-07-자작나무숲햇살.webp",
+      "layout": "lower-center",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        44,
+        40,
+        38
+      ],
+      "footerTone": "dark",
+      "message": "아침 햇살처럼\n환한 하루 보내세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-07-07-눈쌓인고궁지붕",
+      "date": "2026-12-07",
+      "slot": "07",
+      "postTitle": "대설 인사말 이미지, 월요일 아침 겨울 풍경 안부",
+      "postUrl": "",
+      "label": "눈쌓인고궁지붕",
+      "bg": "assets/backgrounds/2026-12-07-07-눈쌓인고궁지붕.webp",
+      "thumb": "assets/thumbs/2026-12-07-07-눈쌓인고궁지붕.webp",
+      "layout": "vertical-right",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        44,
+        40,
+        38
+      ],
+      "footerTone": "dark",
+      "message": "대설 절기, 감기 조심하시고\n몸도 마음도 따뜻하게요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-07-07-서리차밭",
+      "date": "2026-12-07",
+      "slot": "07",
+      "postTitle": "대설 인사말 이미지, 월요일 아침 겨울 풍경 안부",
+      "postUrl": "",
+      "label": "서리차밭",
+      "bg": "assets/backgrounds/2026-12-07-07-서리차밭.webp",
+      "thumb": "assets/thumbs/2026-12-07-07-서리차밭.webp",
+      "layout": "top-center",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        44,
+        40,
+        38
+      ],
+      "footerTone": "dark",
+      "message": "따뜻한 차 한 잔 드시고\n오늘도 건강하세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-07-07-눈쌓인성곽길",
+      "date": "2026-12-07",
+      "slot": "07",
+      "postTitle": "대설 인사말 이미지, 월요일 아침 겨울 풍경 안부",
+      "postUrl": "",
+      "label": "눈쌓인성곽길",
+      "bg": "assets/backgrounds/2026-12-07-07-눈쌓인성곽길.webp",
+      "thumb": "assets/thumbs/2026-12-07-07-눈쌓인성곽길.webp",
+      "layout": "top-left",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        44,
+        40,
+        38
+      ],
+      "footerTone": "dark",
+      "message": "한 걸음씩 천천히\n이번 주도 응원해요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-07-07-메타세쿼이아길",
+      "date": "2026-12-07",
+      "slot": "07",
+      "postTitle": "대설 인사말 이미지, 월요일 아침 겨울 풍경 안부",
+      "postUrl": "",
+      "label": "메타세쿼이아길",
+      "bg": "assets/backgrounds/2026-12-07-07-메타세쿼이아길.webp",
+      "thumb": "assets/thumbs/2026-12-07-07-메타세쿼이아길.webp",
+      "layout": "top-center",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        44,
+        40,
+        38
+      ],
+      "footerTone": "dark",
+      "message": "보고 싶은 마음 담아\n좋은 아침 보내세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "{nameHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "{recipientHonor}께"
+          ],
+          "sub": [
+            "{nameBare}{iGa} 전하는 아침 인사",
+            "오늘도 평안하세요"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "{recipientHonor},"
+          ],
+          "sub": [
+            "좋은 아침입니다",
+            "오늘도 따뜻하게 지내세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "좋은 아침입니다"
+          ],
+          "sub": [
+            "오늘도 따뜻하게 지내세요"
           ]
         }
       }
