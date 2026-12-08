@@ -5392,6 +5392,447 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-08-20-눈덮인보리밭노을",
+      "date": "2026-12-08",
+      "slot": "20",
+      "postTitle": "겨울 저녁 인사말, 받는 분 따라 고르는 7장 🌙",
+      "postUrl": "",
+      "label": "눈덮인보리밭노을",
+      "bg": "assets/backgrounds/2026-12-08-20-눈덮인보리밭노을.webp",
+      "thumb": "assets/thumbs/2026-12-08-20-눈덮인보리밭노을.webp",
+      "layout": "top-left",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        44,
+        40,
+        38
+      ],
+      "footerTone": "light",
+      "message": "오늘 하루도 수고했어요\n따뜻한 저녁 드세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-08-20-몽돌해변보랏빛저녁",
+      "date": "2026-12-08",
+      "slot": "20",
+      "postTitle": "겨울 저녁 인사말, 받는 분 따라 고르는 7장 🌙",
+      "postUrl": "",
+      "label": "몽돌해변보랏빛저녁",
+      "bg": "assets/backgrounds/2026-12-08-20-몽돌해변보랏빛저녁.webp",
+      "thumb": "assets/thumbs/2026-12-08-20-몽돌해변보랏빛저녁.webp",
+      "layout": "top-center",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "잔잔한 저녁 보내세요\n마음도 쉬어 가요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-08-20-얼어붙은계곡빙폭",
+      "date": "2026-12-08",
+      "slot": "20",
+      "postTitle": "겨울 저녁 인사말, 받는 분 따라 고르는 7장 🌙",
+      "postUrl": "",
+      "label": "얼어붙은계곡빙폭",
+      "bg": "assets/backgrounds/2026-12-08-20-얼어붙은계곡빙폭.webp",
+      "thumb": "assets/thumbs/2026-12-08-20-얼어붙은계곡빙폭.webp",
+      "layout": "stagger-right",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "옷깃 여미고 조심히 오세요\n저녁 인사 전해요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-08-20-한옥마을돌담블루아워",
+      "date": "2026-12-08",
+      "slot": "20",
+      "postTitle": "겨울 저녁 인사말, 받는 분 따라 고르는 7장 🌙",
+      "postUrl": "",
+      "label": "한옥마을돌담블루아워",
+      "bg": "assets/backgrounds/2026-12-08-20-한옥마을돌담블루아워.webp",
+      "thumb": "assets/thumbs/2026-12-08-20-한옥마을돌담블루아워.webp",
+      "layout": "vertical-left",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "고운 저녁 되세요\n오늘도 애썼어요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-08-20-느티나무시골길가로등",
+      "date": "2026-12-08",
+      "slot": "20",
+      "postTitle": "겨울 저녁 인사말, 받는 분 따라 고르는 7장 🌙",
+      "postUrl": "",
+      "label": "느티나무시골길가로등",
+      "bg": "assets/backgrounds/2026-12-08-20-느티나무시골길가로등.webp",
+      "thumb": "assets/thumbs/2026-12-08-20-느티나무시골길가로등.webp",
+      "layout": "top-center",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "오늘도 고마웠어요\n편안한 밤 되세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-08-20-솔정원석등밤",
+      "date": "2026-12-08",
+      "slot": "20",
+      "postTitle": "겨울 저녁 인사말, 받는 분 따라 고르는 7장 🌙",
+      "postUrl": "",
+      "label": "솔정원석등밤",
+      "bg": "assets/backgrounds/2026-12-08-20-솔정원석등밤.webp",
+      "thumb": "assets/thumbs/2026-12-08-20-솔정원석등밤.webp",
+      "layout": "top-left",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "마음에도 불 하나 켜요\n포근한 밤 되세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-08-20-설산아래마을깊은밤",
+      "date": "2026-12-08",
+      "slot": "20",
+      "postTitle": "겨울 저녁 인사말, 받는 분 따라 고르는 7장 🌙",
+      "postUrl": "",
+      "label": "설산아래마을깊은밤",
+      "bg": "assets/backgrounds/2026-12-08-20-설산아래마을깊은밤.webp",
+      "thumb": "assets/thumbs/2026-12-08-20-설산아래마을깊은밤.webp",
+      "layout": "stagger-left",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "푹 주무시고 내일 만나요\n좋은 꿈 꾸세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
     }
   ]
 }
