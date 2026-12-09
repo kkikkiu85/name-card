@@ -6205,6 +6205,447 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-09-20-눈덮인갈대밭노을",
+      "date": "2026-12-09",
+      "slot": "20",
+      "postTitle": "겨울밤 인사말 좋은꿈, 수요일 밤 보내는 안부 카드 🌙",
+      "postUrl": "",
+      "label": "눈덮인갈대밭노을",
+      "bg": "assets/backgrounds/2026-12-09-20-눈덮인갈대밭노을.webp",
+      "thumb": "assets/thumbs/2026-12-09-20-눈덮인갈대밭노을.webp",
+      "layout": "top-left",
+      "tone": "dark",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        44,
+        40,
+        38
+      ],
+      "footerTone": "light",
+      "message": "오늘 하루도 고생 많았어요\n좋은 꿈 꾸세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-09-20-제주오름땅거미",
+      "date": "2026-12-09",
+      "slot": "20",
+      "postTitle": "겨울밤 인사말 좋은꿈, 수요일 밤 보내는 안부 카드 🌙",
+      "postUrl": "",
+      "label": "제주오름땅거미",
+      "bg": "assets/backgrounds/2026-12-09-20-제주오름땅거미.webp",
+      "thumb": "assets/thumbs/2026-12-09-20-제주오름땅거미.webp",
+      "layout": "top-center",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "잠들기 전 한마디 전해요\n오늘도 애썼어요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-09-20-남해섬바다저녁",
+      "date": "2026-12-09",
+      "slot": "20",
+      "postTitle": "겨울밤 인사말 좋은꿈, 수요일 밤 보내는 안부 카드 🌙",
+      "postUrl": "",
+      "label": "남해섬바다저녁",
+      "bg": "assets/backgrounds/2026-12-09-20-남해섬바다저녁.webp",
+      "thumb": "assets/thumbs/2026-12-09-20-남해섬바다저녁.webp",
+      "layout": "stagger-right",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "잔잔한 밤 보내세요\n푹 쉬어 가요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-09-20-까치밥감나무눈저녁",
+      "date": "2026-12-09",
+      "slot": "20",
+      "postTitle": "겨울밤 인사말 좋은꿈, 수요일 밤 보내는 안부 카드 🌙",
+      "postUrl": "",
+      "label": "까치밥감나무눈저녁",
+      "bg": "assets/backgrounds/2026-12-09-20-까치밥감나무눈저녁.webp",
+      "thumb": "assets/thumbs/2026-12-09-20-까치밥감나무눈저녁.webp",
+      "layout": "top-left",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "걱정은 내려놓으세요\n포근한 밤 되세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-09-20-저수지달뜨는밤",
+      "date": "2026-12-09",
+      "slot": "20",
+      "postTitle": "겨울밤 인사말 좋은꿈, 수요일 밤 보내는 안부 카드 🌙",
+      "postUrl": "",
+      "label": "저수지달뜨는밤",
+      "bg": "assets/backgrounds/2026-12-09-20-저수지달뜨는밤.webp",
+      "thumb": "assets/thumbs/2026-12-09-20-저수지달뜨는밤.webp",
+      "layout": "top-center",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "고운 꿈길만 걸으세요\n편안한 밤 되세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-09-20-자작나무숲블루아워",
+      "date": "2026-12-09",
+      "slot": "20",
+      "postTitle": "겨울밤 인사말 좋은꿈, 수요일 밤 보내는 안부 카드 🌙",
+      "postUrl": "",
+      "label": "자작나무숲블루아워",
+      "bg": "assets/backgrounds/2026-12-09-20-자작나무숲블루아워.webp",
+      "thumb": "assets/thumbs/2026-12-09-20-자작나무숲블루아워.webp",
+      "layout": "vertical-left",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "오늘 밤 푹 쉬세요\n고마운 하루였어요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-09-20-별뜬산사밤",
+      "date": "2026-12-09",
+      "slot": "20",
+      "postTitle": "겨울밤 인사말 좋은꿈, 수요일 밤 보내는 안부 카드 🌙",
+      "postUrl": "",
+      "label": "별뜬산사밤",
+      "bg": "assets/backgrounds/2026-12-09-20-별뜬산사밤.webp",
+      "thumb": "assets/thumbs/2026-12-09-20-별뜬산사밤.webp",
+      "layout": "stagger-left",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "내일 아침도 웃으며 만나요\n좋은 꿈 꾸세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
     }
   ]
 }
