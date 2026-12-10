@@ -7018,6 +7018,447 @@
           ]
         }
       }
+    },
+    {
+      "id": "2026-12-10-20-보성차밭눈노을",
+      "date": "2026-12-10",
+      "slot": "20",
+      "postTitle": "하루 마무리 인사 문구, 목요일 밤 겨울 풍경 7장 🌛",
+      "postUrl": "",
+      "label": "보성차밭눈노을",
+      "bg": "assets/backgrounds/2026-12-10-20-보성차밭눈노을.webp",
+      "thumb": "assets/thumbs/2026-12-10-20-보성차밭눈노을.webp",
+      "layout": "top-center",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "오늘 하루 잘 마무리하세요\n수고 많으셨어요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-10-20-겨울포구등대저녁",
+      "date": "2026-12-10",
+      "slot": "20",
+      "postTitle": "하루 마무리 인사 문구, 목요일 밤 겨울 풍경 7장 🌛",
+      "postUrl": "",
+      "label": "겨울포구등대저녁",
+      "bg": "assets/backgrounds/2026-12-10-20-겨울포구등대저녁.webp",
+      "thumb": "assets/thumbs/2026-12-10-20-겨울포구등대저녁.webp",
+      "layout": "stagger-left",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "오늘 밤은 편히 쉬세요\n내일은 금요일이에요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-10-20-강변둑길가로등",
+      "date": "2026-12-10",
+      "slot": "20",
+      "postTitle": "하루 마무리 인사 문구, 목요일 밤 겨울 풍경 7장 🌛",
+      "postUrl": "",
+      "label": "강변둑길가로등",
+      "bg": "assets/backgrounds/2026-12-10-20-강변둑길가로등.webp",
+      "thumb": "assets/thumbs/2026-12-10-20-강변둑길가로등.webp",
+      "layout": "top-left",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "하루 끝에 안부 전해요\n따뜻하게 주무세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-10-20-전나무숲길블루아워",
+      "date": "2026-12-10",
+      "slot": "20",
+      "postTitle": "하루 마무리 인사 문구, 목요일 밤 겨울 풍경 7장 🌛",
+      "postUrl": "",
+      "label": "전나무숲길블루아워",
+      "bg": "assets/backgrounds/2026-12-10-20-전나무숲길블루아워.webp",
+      "thumb": "assets/thumbs/2026-12-10-20-전나무숲길블루아워.webp",
+      "layout": "top-center",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "포근한 밤 되세요\n고마운 하루였어요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-10-20-성곽길보름달",
+      "date": "2026-12-10",
+      "slot": "20",
+      "postTitle": "하루 마무리 인사 문구, 목요일 밤 겨울 풍경 7장 🌛",
+      "postUrl": "",
+      "label": "성곽길보름달",
+      "bg": "assets/backgrounds/2026-12-10-20-성곽길보름달.webp",
+      "thumb": "assets/thumbs/2026-12-10-20-성곽길보름달.webp",
+      "layout": "top-left",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "달빛처럼 고운 밤 되세요\n좋은 꿈 꾸세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-10-20-시골집창불빛",
+      "date": "2026-12-10",
+      "slot": "20",
+      "postTitle": "하루 마무리 인사 문구, 목요일 밤 겨울 풍경 7장 🌛",
+      "postUrl": "",
+      "label": "시골집창불빛",
+      "bg": "assets/backgrounds/2026-12-10-20-시골집창불빛.webp",
+      "thumb": "assets/thumbs/2026-12-10-20-시골집창불빛.webp",
+      "layout": "stagger-right",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "창가 불빛처럼 따스한 밤\n푹 쉬어 가세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-10-20-산능선별밤",
+      "date": "2026-12-10",
+      "slot": "20",
+      "postTitle": "하루 마무리 인사 문구, 목요일 밤 겨울 풍경 7장 🌛",
+      "postUrl": "",
+      "label": "산능선별밤",
+      "bg": "assets/backgrounds/2026-12-10-20-산능선별밤.webp",
+      "thumb": "assets/thumbs/2026-12-10-20-산능선별밤.webp",
+      "layout": "mid-center",
+      "tone": "light",
+      "titleFamily": "nanum",
+      "titleWeight": "EB",
+      "titleSize": 110,
+      "subFamily": "barun",
+      "subWeight": "R",
+      "subSize": 50,
+      "fill": [
+        255,
+        255,
+        255
+      ],
+      "footerTone": "light",
+      "message": "내일 또 웃으며 만나요\n좋은 꿈 꾸세요",
+      "phrase": {
+        "solo": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{nameHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "to": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}께 전하는 밤 인사",
+            "{nameBare} 올림"
+          ]
+        },
+        "recipient": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "{recipientHonor}, 편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        },
+        "plain": {
+          "title": [
+            "평안한 밤"
+          ],
+          "sub": [
+            "편히 쉬세요",
+            "따뜻한 밤 되세요"
+          ]
+        }
+      }
     }
   ]
 }
